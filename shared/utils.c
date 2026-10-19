@@ -284,6 +284,7 @@ nm_sstp_parse_gateway (const char *str, char **out_buf, const char **out_host,
 {
 	gs_free char *str_copy = NULL;
 	char *t;
+	const char *delim;
 	char *host = NULL;
 	char *port = NULL;
 	gssize idx_fail;
@@ -297,15 +298,15 @@ nm_sstp_parse_gateway (const char *str, char **out_buf, const char **out_host,
 	}
 	g_return_val_if_fail (!error || !*error, 0);
 
-	t = strchr (str, ' ');
-	if (!t)
-		t = strchr (str, ',');
-	if (t) {
+	delim = strchr (str, ' ');
+	if (!delim)
+		delim = strchr (str, ',');
+	if (delim) {
 		g_set_error (error, 
                      NM_UTILS_ERROR, 
                      NM_UTILS_ERROR_UNKNOWN,
-		             _("invalid delimiter character '%c'"), t[0]);
-		idx_fail = t - str;
+		             _("invalid delimiter character '%c'"), delim[0]);
+		idx_fail = delim - str;
 		goto out_fail;
 	}
 
