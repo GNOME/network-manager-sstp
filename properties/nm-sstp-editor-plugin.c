@@ -55,7 +55,7 @@ import (NMVpnEditorPlugin *iface, const char *path, GError **error)
 {
 	gs_free char *contents = NULL;
 	gs_strfreev char **lines = NULL;
-	char *ext;
+	const char *ext;
 
 	ext = strrchr (path, '.');
 	if (!ext) {
