@@ -310,10 +310,10 @@ nm_sstp_parse_gateway (const char *str, char **out_buf, const char **out_host,
 		goto out_fail;
 	}
 
-	if (!g_utf8_validate (str, -1, (const char **) &t)) {
+	if (!g_utf8_validate (str, -1, &delim)) {
 		g_set_error (error, NM_UTILS_ERROR, NM_UTILS_ERROR_UNKNOWN,
 		             _("invalid non-utf-8 character"));
-		idx_fail = t - str;
+		idx_fail = delim - str;
 		goto out_fail;
 	}
 
