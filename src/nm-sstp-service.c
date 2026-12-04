@@ -182,12 +182,64 @@ args_add_utf8safe_str (GPtrArray *args, const char *arg)
     return arg_unescaped;
 }
 
+/*
+ * Parse a decimal integer, rejecting empty strings, partial parses and
+ * trailing garbage (e.g. "1400 foo").
+ */
+static gboolean
+str_to_int (const char *str, long int *out)
+{
+    char *end = NULL;
+    long int tmp_int;
+
+    if (!str || !str[0])
+        return FALSE;
+
+    errno = 0;
+    tmp_int = strtol (str, &end, 10);
+    if (errno == 0 && end != str && *end == '\0') {
+        *out = tmp_int;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+/*
+ * Serialize an argument vector into a single command line for /bin/sh.
+ *
+ * pppd executes the value of its "pty" option with "/bin/sh -c", and the
+ * plugin runs pppd as root. Every element is therefore shell-quoted here, at
+ * the one place where the argument boundaries are lost, so that values coming
+ * from the (possibly user-owned) connection profile always reach sstpc as a
+ * single literal argument (CVE-2026-91838).
+ */
+static char *
+args_to_shell_cmdline (GPtrArray *argv)
+{
+    GString *cmdline = g_string_new (NULL);
+    guint i;
+
+    for (i = 0; i < argv->len; i++) {
+        gs_free char *quoted = g_shell_quote (argv->pdata[i]);
+
+        if (i > 0)
+            g_string_append_c (cmdline, ' ');
+        g_string_append (cmdline, quoted);
+    }
+    return g_string_free (cmdline, FALSE);
+}
+
 static gboolean
 validate_gateway (const char *gateway)
 {
     const char *p = gateway;
 
     if (!gateway || !strlen (gateway))
+        return FALSE;
+
+    /* The gateway is a positional argument to sstpc, it must never be
+     * mistaken for an option */
+    if (gateway[0] == '-')
         return FALSE;
 
     /* Ensure it's a valid DNS name or IP address */
@@ -241,9 +293,7 @@ validate_one_property (const char *key, const char *value, gpointer user_data)
             }
             return; /* valid */
         case G_TYPE_UINT:
-            errno = 0;
-            tmp = strtol (value, NULL, 10);
-            if (errno == 0)
+            if (str_to_int (value, &tmp) && tmp >= 0)
                 return; /* valid */
 
             g_set_error (info->error,
@@ -437,23 +487,6 @@ pppd_timed_out (gpointer user_data)
     return FALSE;
 }
 
-static gboolean
-str_to_int (const char *str, long int *out)
-{
-    long int tmp_int;
-
-    if (!str)
-        return FALSE;
-
-    errno = 0;
-    tmp_int = strtol (str, NULL, 10);
-    if (errno == 0) {
-        *out = tmp_int;
-        return TRUE;
-    }
-    return FALSE;
-}
-
 static GPtrArray *
 construct_pppd_args (NMSstpPlugin *plugin,
                      NMSettingVpn *s_vpn,
@@ -468,14 +501,9 @@ construct_pppd_args (NMSstpPlugin *plugin,
     GPtrArray *args = NULL;
     const char *value, *sstp_binary;
     const char *proxy_server, *proxy_port;
+    gs_unref_ptrarray GPtrArray *sstpc_argv = NULL;
     gs_free char *ipparam = NULL;
-    gs_free char *ca_cert = NULL;
-    gs_free char *ca_path = NULL;
-    gs_free char *proxy = NULL;
-    gs_free char *uuid = NULL;
     gs_free char *pty = NULL;
-    gboolean ign_cert = FALSE;
-    gboolean tls_ext = FALSE;
     gboolean is_pkcs12 = FALSE;
     gboolean is_local_set = FALSE;
 
@@ -503,67 +531,80 @@ construct_pppd_args (NMSstpPlugin *plugin,
     args = g_ptr_array_new ();
     g_ptr_array_add (args, (gpointer) g_strdup (pppd));
 
-    /* Get the CA Certificate (if any) */
-    value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_CA_CERT);
-    if (value && strlen (value)) {
+    /* Using "pptp" to avoid having /etc/ppp/ip-up.d/0000usepeerdns replace /etc/resolv.conf */
+    ipparam = g_strdup_printf ("nm-pptp-service-%d", getpid ());
 
-        ca_path = nm_utils_str_utf8safe_unescape_cp (value);
-        ca_cert = g_strdup_printf ("--ca-cert %s", ca_path);
-    }
-
-    /*  Set the UUID of the connection */
-    value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_UUID);
-    if (value && strlen(value)) {
-        uuid = g_strdup_printf ("--uuid %s", value);
-    }
+    /* Build the sstpc command line as a vector, one element per argument. It is
+     * only flattened (and quoted) by args_to_shell_cmdline() below. */
+    sstpc_argv = g_ptr_array_new_with_free_func (g_free);
+    g_ptr_array_add (sstpc_argv, g_strdup (sstp_binary));
+    g_ptr_array_add (sstpc_argv, g_strdup (gwaddr));
 
     /* Ignore any certificate warnings */
-    value = nm_setting_vpn_get_data_item(s_vpn, NM_SSTP_KEY_IGN_CERT_WARN);
-    if (value && !strcmp(value, "yes")) {
-        ign_cert = TRUE;
-    }
+    value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_IGN_CERT_WARN);
+    if (value && !strcmp (value, "yes"))
+        g_ptr_array_add (sstpc_argv, g_strdup ("--cert-warn"));
 
     /* Enable TLS hostname extensions */
-    value = nm_setting_vpn_get_data_item(s_vpn, NM_SSTP_KEY_TLS_EXT_ENABLE);
-    if (value && !strcmp(value, "yes")) {
-        tls_ext = TRUE;
+    value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_EXT_ENABLE);
+    if (value && !strcmp (value, "yes"))
+        g_ptr_array_add (sstpc_argv, g_strdup ("--tls-ext"));
+
+    g_ptr_array_add (sstpc_argv, g_strdup ("--nolaunchpppd"));
+
+    if (gl.debug) {
+        g_ptr_array_add (sstpc_argv, g_strdup ("--log-level"));
+        g_ptr_array_add (sstpc_argv, g_strdup ("5"));
     }
 
     /* Get the proxy settings */
     proxy_server = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_PROXY_SERVER);
     proxy_port = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_PROXY_PORT);
-    if (proxy_server && proxy_port && strlen(proxy_server) && strlen(proxy_port)) {
+    if (proxy_server && proxy_port && strlen (proxy_server) && strlen (proxy_port)) {
         const char *proxy_user, *proxy_password;
         long int tmp_int;
 
-        if (!str_to_int (proxy_port, &tmp_int)) {
-            tmp_int = 0;
+        if (!str_to_int (proxy_port, &tmp_int) || tmp_int <= 0 || tmp_int > 65535) {
+            g_set_error (error,
+                         NM_VPN_PLUGIN_ERROR,
+                         NM_VPN_PLUGIN_ERROR_BAD_ARGUMENTS,
+                         _("invalid proxy port “%s”"),
+                         proxy_port);
+            goto error;
         }
 
         proxy_user = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_PROXY_USER);
         proxy_password = nm_setting_vpn_get_secret (s_vpn, NM_SSTP_KEY_PROXY_PASSWORD);
 
-        proxy = g_strdup_printf("--proxy http://%s%s%s%s%s:%ld",
-                                proxy_user     ?     : "",
-                                proxy_password ? ":" : "",
-                                proxy_password ?     : "",
-                                proxy_user     ? "@" : "",
-                                proxy_server,
-                                tmp_int);
+        g_ptr_array_add (sstpc_argv, g_strdup ("--proxy"));
+        g_ptr_array_add (sstpc_argv, g_strdup_printf ("http://%s%s%s%s%s:%ld",
+                                                      proxy_user     ?     : "",
+                                                      proxy_password ? ":" : "",
+                                                      proxy_password ?     : "",
+                                                      proxy_user     ? "@" : "",
+                                                      proxy_server,
+                                                      tmp_int));
     }
 
-    /* Add the PTY option */
-    ipparam = g_strdup_printf ("nm-pptp-service-%d", getpid ());    /* Using "pptp" to avoid having /etc/ppp/ip-up.d/0000usepeerdns replace /etc/resolv.conf */
-    pty = g_strdup_printf ("%s %s %s %s --nolaunchpppd %s %s --ipparam %s %s %s",
-                           sstp_binary, gwaddr,
-                           ign_cert == TRUE ? "--cert-warn" : "",
-                           tls_ext == TRUE ? "--tls-ext" : "",
-                           gl.debug ? "--log-level 5" : "",
-                           proxy ? proxy : "",
-                           ipparam,
-                           uuid ? uuid : "",
-                           ca_cert ? ca_cert : ""
-                           );
+    g_ptr_array_add (sstpc_argv, g_strdup ("--ipparam"));
+    g_ptr_array_add (sstpc_argv, g_strdup (ipparam));
+
+    /*  Set the UUID of the connection */
+    value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_UUID);
+    if (value && strlen (value)) {
+        g_ptr_array_add (sstpc_argv, g_strdup ("--uuid"));
+        g_ptr_array_add (sstpc_argv, g_strdup (value));
+    }
+
+    /* Get the CA Certificate (if any) */
+    value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_CA_CERT);
+    if (value && strlen (value)) {
+        g_ptr_array_add (sstpc_argv, g_strdup ("--ca-cert"));
+        g_ptr_array_add (sstpc_argv, nm_utils_str_utf8safe_unescape_cp (value));
+    }
+
+    /* Add the PTY option, pppd runs this through "/bin/sh -c" */
+    pty = args_to_shell_cmdline (sstpc_argv);
     g_ptr_array_add (args, (gpointer) g_strdup ("pty"));
     g_ptr_array_add (args, (gpointer) g_strdup (pty));
 
@@ -911,8 +952,12 @@ construct_pppd_args (NMSstpPlugin *plugin,
     return args;
 
 error:
-    g_ptr_array_free (args, TRUE);
-    return FALSE;
+    if (args) {
+        for (guint i = 0; i < args->len; i++)
+            g_free (args->pdata[i]);
+        g_ptr_array_free (args, TRUE);
+    }
+    return NULL;
 }
 
 static void
