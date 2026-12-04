@@ -45,7 +45,6 @@
     <property name="visible">True</property>
     <property name="can-focus">False</property>
     <property name="orientation">vertical</property>
-    <property name="spacing">16</property>
     <child>
       <object class="GtkBox" id="vbox8">
         <property name="visible">True</property>
@@ -139,6 +138,7 @@ config: the first parameter of sstp</property>
       <object class="GtkBox" id="vbox11">
         <property name="visible">True</property>
         <property name="can-focus">False</property>
+        <property name="margin-top">16</property>
         <property name="orientation">vertical</property>
         <property name="spacing">6</property>
         <child>
@@ -424,7 +424,7 @@ config: the first parameter of sstp</property>
         <property name="receives-default">False</property>
         <property name="halign">end</property>
         <property name="valign">end</property>
-        <property name="margin-top">32</property>
+        <property name="margin-top">48</property>
         <child>
           <object class="GtkBox" id="hbox2">
             <property name="visible">True</property>
