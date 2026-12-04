@@ -3,6 +3,7 @@ name=sstp
 service=org.freedesktop.NetworkManager.sstp
 program=@LIBEXECDIR@/nm-sstp-service
 supports-multiple-connections=true
+supports-safe-private-file-access=true
 
 [libnm]
 plugin=@PLUGINDIR@/libnm-vpn-plugin-sstp.so

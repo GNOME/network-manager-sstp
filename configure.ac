@@ -222,9 +222,15 @@ if test x"$with_gtk4" != xno; then
 	PKG_CHECK_MODULES(LIBNMA_GTK4, libnma-gtk4 >= 1.8.33)
 fi
 
-PKG_CHECK_MODULES(LIBNM, libnm >= 1.7.0)
-LIBNM_CFLAGS="$LIBNM_CFLAGS -DNM_VERSION_MIN_REQUIRED=NM_VERSION_1_8"
-LIBNM_CFLAGS="$LIBNM_CFLAGS -DNM_VERSION_MAX_ALLOWED=NM_VERSION_1_8"
+dnl nm_utils_copy_cert_as_user() (CVE-2025-9615) is in libnm 1.52.2, 1.54.3 and
+dnl >= 1.56. NM_VERSION_MIN_REQUIRED/MAX_ALLOWED are not set, as they don't
+dnl work for symbols that were backported to stable releases.
+PKG_CHECK_MODULES(LIBNM, libnm >= 1.52.2)
+save_LIBS="$LIBS"
+LIBS="$LIBNM_LIBS $LIBS"
+AC_CHECK_FUNC([nm_utils_copy_cert_as_user], [],
+	[AC_MSG_ERROR([libnm with nm_utils_copy_cert_as_user() is required: 1.52.2, 1.54.3, or 1.56 or later])])
+LIBS="$save_LIBS"
 
 # system CA certificates path
 AC_ARG_WITH(system-ca-path,
