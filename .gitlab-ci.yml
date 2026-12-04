@@ -29,7 +29,7 @@
 .dist: &dist
   stage: test
   dependencies:
-    - fedora36_dist
+    - fedora44_dist
   variables:
     GIT_STRATEGY: none
 
@@ -50,9 +50,9 @@
     - make -j uninstall
 
 # Roll the distribution tarball
-fedora36_dist:
+fedora44_dist:
   <<: *fedora_deps
-  image: fedora:36
+  image: fedora:44
   stage: build
   script:
     - dnf -y install
@@ -65,10 +65,10 @@ fedora36_dist:
     paths:
       - "*.tar.xz"
 
-# Test on a vintage distro without Gtk4
-fedora_28_from_dist:
+# Test on the oldest supported Fedora without Gtk4
+fedora_44_from_dist:
   <<: *fedora_from_dist
-  image: fedora:28
+  image: fedora:44
 
 # Test on a recent distro
 fedora_latest_from_dist:
