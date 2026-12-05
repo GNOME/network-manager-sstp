@@ -593,8 +593,7 @@ construct_pppd_args (NMSstpPlugin *plugin,
     args = g_ptr_array_new ();
     g_ptr_array_add (args, (gpointer) g_strdup (pppd));
 
-    /* Using "pptp" to avoid having /etc/ppp/ip-up.d/0000usepeerdns replace /etc/resolv.conf */
-    ipparam = g_strdup_printf ("nm-pptp-service-%d", getpid ());
+    ipparam = g_strdup_printf ("nm-sstp-service-%d", getpid ());
 
     /* Build the sstpc command line as a vector, one element per argument. It is
      * only flattened (and quoted) by args_to_shell_cmdline() below. */
