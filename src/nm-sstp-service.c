@@ -46,6 +46,7 @@
 #include "utils.h"
 #include "nm-sstp-pppd-status.h"
 #include "nm-sstp-pppd-service-dbus.h"
+#include "nm-sstp-private-file.h"
 #include "nm-utils/nm-shared-utils.h"
 #include "nm-utils/nm-vpn-plugin-macros.h"
 
@@ -56,7 +57,6 @@
 static struct {
     gboolean debug;
     int log_level;
-    GPtrArray *tmp_file_paths;
 } gl/*lobal*/;
 
 static void nm_sstp_plugin_initable_iface_init (GInitableIface *iface);
@@ -212,70 +212,9 @@ get_connection_permission_user (NMConnection *connection)
 }
 
 /*
- * Remove the temporary copies of certificates and keys made for a private
- * connection.
- */
-static void
-tmp_files_cleanup (void)
-{
-    guint i;
-
-    if (!gl.tmp_file_paths)
-        return;
-
-    for (i = 0; i < gl.tmp_file_paths->len; i++)
-        unlink ((const char *) gl.tmp_file_paths->pdata[i]);
-    g_ptr_array_set_size (gl.tmp_file_paths, 0);
-}
-
-/*
- * nm_utils_copy_cert_as_user(), keeping the extension of @filename.
- *
- * The copy gets a random name without an extension, but libnm only accepts a
- * private key if the file name ends in .der, .pem, .p12 or .key (see
- * nm_utils_file_is_private_key()). Rename the copy in place to carry the
- * same extension as the original.
- */
-static char *
-copy_file_as_user (const char *filename, const char *user, GError **error)
-{
-    gs_free char *copy = NULL;
-    const char *base = strrchr (filename, '/');
-    const char *ext;
-    char *renamed;
-
-    copy = nm_utils_copy_cert_as_user (filename, user, error);
-    if (!copy)
-        return NULL;
-
-    ext = strrchr (base ? base + 1 : filename, '.');
-    if (!ext || !ext[1] || strlen (ext) > 8)
-        return g_steal_pointer (&copy);
-    for (const char *c = ext + 1; *c; c++) {
-        if (!g_ascii_isalnum (*c))
-            return g_steal_pointer (&copy);
-    }
-
-    renamed = g_strconcat (copy, ext, NULL);
-    if (rename (copy, renamed) != 0) {
-        int errsv = errno;
-
-        unlink (copy);
-        g_free (renamed);
-        g_set_error (error, NM_VPN_PLUGIN_ERROR, NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
-                     _("Failed to rename the copy of '%s': %s"),
-                     filename, g_strerror (errsv));
-        return NULL;
-    }
-    return renamed;
-}
-
-/*
  * Get the path of a certificate or key file named in the connection, for use
  * by sstpc and pppd, which run as root. For a private connection the file is
- * read on behalf of its owner and copied to a location only root can access,
- * so that a user can't make the service use another user's certificates or
- * keys (CVE-2025-9615). The copy is removed when pppd exits.
+ * read on behalf of its owner (CVE-2025-9615), see nm-sstp-private-file.h.
  *
  * Returns the path to use (to be freed by the caller), or NULL with @error set.
  */
@@ -287,45 +226,13 @@ access_file (const char *value,
 {
     gs_free char *to_free = NULL;
     const char *filename = value;
-    char *copy;
 
     g_return_val_if_fail (value, NULL);
 
     if (do_unescape)
         filename = nm_utils_str_utf8safe_unescape (value, &to_free);
 
-    if (!user)
-        return g_strdup (filename);
-
-    copy = copy_file_as_user (filename, user, error);
-    if (copy)
-        g_ptr_array_add (gl.tmp_file_paths, g_strdup (copy));
-    return copy;
-}
-
-/*
- * nm_utils_file_is_private_key(), but for a private connection the file is
- * read on behalf of its owner.
- */
-static gboolean
-file_is_private_key (const char *filename,
-                     const char *user,
-                     gboolean *out_encrypted)
-{
-    gs_free char *copy = NULL;
-    gboolean ret;
-
-    *out_encrypted = FALSE;
-    if (!user)
-        return nm_utils_file_is_private_key (filename, out_encrypted);
-
-    copy = copy_file_as_user (filename, user, NULL);
-    if (!copy)
-        return FALSE;
-
-    ret = nm_utils_file_is_private_key (copy, out_encrypted);
-    unlink (copy);
-    return ret;
+    return nm_sstp_private_file_get (filename, user, error);
 }
 
 /*
@@ -558,7 +465,7 @@ pppd_watch_cb (GPid pid, gint status, gpointer user_data)
     priv->pid = 0;
 
     /* sstpc and pppd have exited, remove the copies of their files */
-    tmp_files_cleanup ();
+    nm_sstp_private_file_cleanup ();
     g_clear_pointer (&priv->tls_key_path, g_free);
 
     /* Must be after data->state is set since signals use data->state */
@@ -657,6 +564,10 @@ construct_pppd_args (NMSstpPlugin *plugin,
     gs_free char *pty = NULL;
     gboolean is_pkcs12 = FALSE;
     gboolean is_local_set = FALSE;
+
+    if (private_user && !nm_sstp_private_file_is_supported ())
+        _LOGW ("connection is private to user '%s', but this build reads its files as root "
+               "(libnm without nm_utils_copy_cert_as_user())", private_user);
 
     sstp_binary = nm_find_sstpc ();
     if (!sstp_binary) {
@@ -1130,7 +1041,7 @@ error:
             g_free (args->pdata[i]);
         g_ptr_array_free (args, TRUE);
     }
-    tmp_files_cleanup ();
+    nm_sstp_private_file_cleanup ();
     g_clear_pointer (&priv->tls_key_path, g_free);
     return NULL;
 }
@@ -1172,7 +1083,7 @@ nm_sstp_start_pppd_binary (NMSstpPlugin *plugin,
     if (!g_spawn_async (NULL, (char **) pppd_argv->pdata, NULL,
                         G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL, &pid, error)) {
         g_ptr_array_free (pppd_argv, TRUE);
-        tmp_files_cleanup ();
+        nm_sstp_private_file_cleanup ();
         g_clear_pointer (&priv->tls_key_path, g_free);
         return FALSE;
     }
@@ -1508,7 +1419,7 @@ real_need_secrets (NMVpnServicePlugin *plugin,
         key = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_USER_KEY);
         key = nm_utils_str_utf8safe_unescape (key, &key_free);
         if (   key
-            && file_is_private_key (key, get_connection_permission_user (connection), &encrypted)
+            && nm_sstp_private_file_is_private_key (key, get_connection_permission_user (connection), &encrypted)
             && encrypted &&
             !nm_setting_vpn_get_secret (s_vpn, NM_SSTP_KEY_TLS_USER_KEY_SECRET)) {
 
@@ -1768,7 +1679,6 @@ main (int argc, char *argv[])
     if (!plugin)
         exit (EXIT_FAILURE);
 
-    gl.tmp_file_paths = g_ptr_array_new_with_free_func (g_free);
     main_loop = g_main_loop_new (NULL, FALSE);
 
     if (!persist)
@@ -1779,8 +1689,7 @@ main (int argc, char *argv[])
     g_main_loop_unref (main_loop);
     g_object_unref (plugin);
 
-    tmp_files_cleanup ();
-    g_ptr_array_unref (gl.tmp_file_paths);
+    nm_sstp_private_file_cleanup ();
 
     return EXIT_SUCCESS;
 }
