@@ -10,110 +10,111 @@ msgstr ""
 "Project-Id-Version: network-manager-sstp master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/network-manager-sstp/"
 "issues\n"
-"POT-Creation-Date: 2022-09-11 20:31+0000\n"
-"PO-Revision-Date: 2022-09-22 12:29+0200\n"
+"POT-Creation-Date: 2026-12-05 03:38+0000\n"
+"PO-Revision-Date: 2026-12-05 22:14+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
-"Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
+"Language-Team: Slovenian GNOME Translation Team <gnome-"
+"si@googlegroups.com>\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.8\n"
 
-#: ../auth-dialog/main.c:278
+#: ../auth-dialog/main.c:276
 msgid "Authenticate VPN"
 msgstr "Overi VPN"
 
-#: ../auth-dialog/main.c:287 ../auth-dialog/main.c:384
+#: ../auth-dialog/main.c:285 ../auth-dialog/main.c:382
 msgid "Certificate password:"
 msgstr "Geslo digitalnega potrdila:"
 
-#: ../auth-dialog/main.c:293
+#: ../auth-dialog/main.c:291
 msgid "_HTTP proxy password:"
 msgstr "_Geslo posrednega strežnika HTTP:"
 
-#: ../auth-dialog/main.c:370
+#: ../auth-dialog/main.c:368
 #, c-format
 msgid "Authenticate VPN %s"
 msgstr "Overi VPN %s"
 
-#: ../auth-dialog/main.c:377
+#: ../auth-dialog/main.c:375
 msgid "Password:"
 msgstr "Geslo:"
 
-#: ../auth-dialog/main.c:391
+#: ../auth-dialog/main.c:389
 msgid "HTTP proxy password:"
 msgstr "Geslo posrednega strežnika HTTP:"
 
-#: ../auth-dialog/main.c:506
+#: ../auth-dialog/main.c:504
 #, c-format
 msgid "You need to authenticate to access the Virtual Private Network “%s”."
 msgstr "Dostop do navideznega zasebnega omrežja VPN »%s« zahteva overitev."
 
-#: ../properties/advanced-dialog.c:248
+#: ../properties/advanced-dialog.c:249
 msgid "All Available (Default)"
 msgstr "Vse razpoložljivo (privzeto)"
 
-#: ../properties/advanced-dialog.c:252
+#: ../properties/advanced-dialog.c:253
 msgid "128-bit (most secure)"
 msgstr "128-bit (bolj varno)"
 
-#: ../properties/advanced-dialog.c:261
+#: ../properties/advanced-dialog.c:262
 msgid "40-bit (less secure)"
 msgstr "40-bit (manj varno)"
 
-#: ../properties/advanced-dialog.c:380
+#: ../properties/advanced-dialog.c:381
 msgid "PAP"
 msgstr "PAP"
 
-#: ../properties/advanced-dialog.c:393
+#: ../properties/advanced-dialog.c:394
 msgid "CHAP"
 msgstr "CHAP"
 
-#: ../properties/advanced-dialog.c:405
+#: ../properties/advanced-dialog.c:406
 msgid "MSCHAP"
 msgstr "MSCHAP"
 
-#: ../properties/advanced-dialog.c:417
+#: ../properties/advanced-dialog.c:418
 msgid "MSCHAPv2"
 msgstr "MSCHAPv2"
 
-#: ../properties/advanced-dialog.c:429
+#: ../properties/advanced-dialog.c:430
 msgid "EAP"
 msgstr "EAP"
 
-#: ../properties/advanced-dialog.c:495
+#: ../properties/advanced-dialog.c:496
 msgid "Don't verify certificate identification"
 msgstr "Ne preveri identifikacije potrdila"
 
-#: ../properties/advanced-dialog.c:503
+#: ../properties/advanced-dialog.c:504
 msgid "Verify subject exactly"
 msgstr "Natančno preveri zadevo"
 
-#: ../properties/advanced-dialog.c:511
+#: ../properties/advanced-dialog.c:512
 msgid "Verify name exactly"
 msgstr "Natančno preveri ime"
 
-#: ../properties/advanced-dialog.c:519
+#: ../properties/advanced-dialog.c:520
 msgid "Verify name by suffix"
 msgstr "Preveri ime s pripono"
 
-#: ../properties/advanced-dialog.c:569
+#: ../properties/advanced-dialog.c:570
 msgid "TLS 1.2 (Default)"
 msgstr "TLS 1.2 (privzeto)"
 
-#: ../properties/advanced-dialog.c:577
+#: ../properties/advanced-dialog.c:578
 msgid "TLS 1.3"
 msgstr "TLS 1.3"
 
-#: ../properties/nm-sstp-editor-plugin.c:35
+#: ../properties/nm-sstp-editor-plugin.c:31
 msgid "Secure Socket Tunneling Protocol (SSTP)"
 msgstr "Protokol SSTP (Secure Socket Tunneling Protocol)"
 
-#: ../properties/nm-sstp-editor-plugin.c:36
+#: ../properties/nm-sstp-editor-plugin.c:32
 msgid "Compatible with Microsoft and other SSTP VPN servers."
 msgstr "Združljivo z Microsoftovim in drugimi SSTP VPN strežniki."
 
@@ -249,89 +250,99 @@ msgstr "Inicializacija zasebnega ključa ni uspela"
 msgid "Failed read file"
 msgstr "Branje datoteke ni uspelo"
 
-#: ../shared/utils.c:307
+#: ../shared/utils.c:308
 #, c-format
 msgid "invalid delimiter character '%c'"
 msgstr "neveljaven znak ločila »%c«"
 
-#: ../shared/utils.c:314
+#: ../shared/utils.c:315
 #, c-format
 msgid "invalid non-utf-8 character"
 msgstr "neveljaven znak, ki ni utf-8"
 
-#: ../shared/utils.c:343
+#: ../shared/utils.c:344
 #, c-format
 msgid "empty host"
 msgstr "prazen gostitelj"
 
-#: ../shared/utils.c:355
+#: ../shared/utils.c:356
 #, c-format
 msgid "invalid port"
 msgstr "neveljavna vrata"
 
-#: ../src/nm-sstp-service.c:236
+#: ../src/nm-sstp-private-file.c:68
+#, c-format
+msgid "Failed to rename the copy of '%s': %s"
+msgstr "Kopije »%s« ni možno preimenovati: %s"
+
+#: ../src/nm-sstp-service.c:343
 #, c-format
 msgid "invalid gateway “%s”"
 msgstr "neveljaven prehod »%s«"
 
-#: ../src/nm-sstp-service.c:250
+#: ../src/nm-sstp-service.c:355
 #, c-format
 msgid "invalid integer property “%s”"
 msgstr "neveljavna lastnost celega števila »%s«"
 
-#: ../src/nm-sstp-service.c:260
+#: ../src/nm-sstp-service.c:365
 #, c-format
 msgid "invalid boolean property “%s” (not yes or no)"
 msgstr "neveljavna logična lastnost »%s« (ni vrednost da oziroma ne)"
 
-#: ../src/nm-sstp-service.c:267
+#: ../src/nm-sstp-service.c:372
 #, c-format
 msgid "unhandled property “%s” type %s"
 msgstr "neupravljana lastnost »%s« vrste %s"
 
-#: ../src/nm-sstp-service.c:278
+#: ../src/nm-sstp-service.c:383
 #, c-format
 msgid "property “%s” invalid or not supported"
 msgstr "lastnost  »%s« ni veljavna ali pa ni podprta"
 
-#: ../src/nm-sstp-service.c:296
+#: ../src/nm-sstp-service.c:401
 msgid "No VPN configuration options."
 msgstr "Ni možnosti nastavitev VPN"
 
-#: ../src/nm-sstp-service.c:316
+#: ../src/nm-sstp-service.c:421
 #, c-format
 msgid "Missing required option “%s”."
 msgstr "Manjka zahtevana možnost »%s«."
 
-#: ../src/nm-sstp-service.c:486
+#: ../src/nm-sstp-service.c:578
 msgid "Could not find sstp client binary."
 msgstr "Programa odjemalca sstp ni mogoče najti."
 
-#: ../src/nm-sstp-service.c:496
+#: ../src/nm-sstp-service.c:588
 msgid "Missing VPN gateway."
 msgstr "Ni določenega prehoda VPN."
 
-#: ../src/nm-sstp-service.c:929
+#: ../src/nm-sstp-service.c:633
+#, c-format
+msgid "invalid proxy port “%s”"
+msgstr "neveljavna vrata posrednega strežnika »%s«"
+
+#: ../src/nm-sstp-service.c:1072
 msgid "Could not find the pppd binary."
 msgstr "Programa pppd ni mogoče najti."
 
-#: ../src/nm-sstp-service.c:995 ../src/nm-sstp-service.c:1028
+#: ../src/nm-sstp-service.c:1146 ../src/nm-sstp-service.c:1182
 msgid "Missing VPN username."
 msgstr "Manjka uporabniško ime VPN."
 
-#: ../src/nm-sstp-service.c:1003 ../src/nm-sstp-service.c:1039
+#: ../src/nm-sstp-service.c:1154 ../src/nm-sstp-service.c:1193
 msgid "Missing or invalid VPN password."
 msgstr "Geslo VPN manjka ali pa ni veljavno."
 
-#: ../src/nm-sstp-service.c:1050
+#: ../src/nm-sstp-service.c:1204
 msgid "Invalid private key file"
 msgstr "Neveljavna datoteka zasebnega ključa"
 
-#: ../src/nm-sstp-service.c:1188
+#: ../src/nm-sstp-service.c:1342
 msgid "Invalid or missing SSTP gateway."
 msgstr "Prehod SSTP manjka ali pa ni veljaven."
 
-#: ../src/nm-sstp-service.c:1249
+#: ../src/nm-sstp-service.c:1403
 msgid ""
 "Could not process the request because the VPN connection settings were "
 "invalid."
@@ -339,23 +350,23 @@ msgstr ""
 "Zahteve ni bilo mogoče obdelati, ker nastavitve povezave VPN niso bile "
 "veljavne."
 
-#: ../src/nm-sstp-service.c:1284
+#: ../src/nm-sstp-service.c:1440
 msgid "Invalid connection type."
 msgstr "Neveljavna vrsta povezave."
 
-#: ../src/nm-sstp-service.c:1478
+#: ../src/nm-sstp-service.c:1635
 msgid "Don't quit when VPN connection terminates"
 msgstr "Ne končaj, ko se povezava VPN zaustavi"
 
-#: ../src/nm-sstp-service.c:1479
+#: ../src/nm-sstp-service.c:1636
 msgid "Enable verbose debug logging (may expose passwords)"
 msgstr "Omogoči podrobno beleženje razhroščevanja (lahko razkrije gesla)"
 
-#: ../src/nm-sstp-service.c:1480
+#: ../src/nm-sstp-service.c:1637
 msgid "D-Bus name to use for this instance"
 msgstr "Ime D-Bus za ta primerek"
 
-#: ../src/nm-sstp-service.c:1501
+#: ../src/nm-sstp-service.c:1658
 msgid ""
 "nm-sstp-service provides integrated SSTP VPN capability (compatible with "
 "Microsoft and other implementations) to NetworkManager."
