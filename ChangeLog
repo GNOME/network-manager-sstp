@@ -1,3 +1,107 @@
+2026-12-05  Eivind Næss  eivnaes@yahoo.com
+
+	* Bump version to 1.3.3 in preparation for next release
+
+2026-12-05  Martin  miles@filmsi.net
+
+	* Update Slovenian translation
+
+2026-12-05  Ekaterine Papava  papava.e@gtu.ge
+
+	* Update Georgian translation
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* service: name the pppd link nm-sstp-service-<pid> again
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* service: don't reply twice to failed NeedSecrets calls
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* service: keep building with libnm without nm_utils_copy_cert_as_user()
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* service: read certificates and keys as the owner of private connections
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* ci: replace EOL Fedora 36 and 28 with Fedora 44
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* properties: fix loading the GTK4 editor (GtkCenterBox has no "spacing")
+
+2026-12-04  Eivind Næss  eivnaes@yahoo.com
+
+	* shared: drop const-discarding cast in nm_sstp_parse_gateway()
+
+2026-12-01  Eivind Næss  eivnaes@yahoo.com
+
+	* service: shell-quote the sstpc arguments passed to pppd's pty option
+
+2026-10-19  Vitaly Lipatov  lav@etersoft.ru
+
+	* all: keep const qualifier on strchr()/strrchr() results
+
+2026-03-14  Baurzhan Muftakhidinov  baurthefirst@gmail.com
+
+	* Add Kazakh translation
+
+2026-01-06  Efstathios Iosifidis  eiosifidis@gnome.org
+
+	* Update Greek translation
+
+2025-09-18  Daniel Rusek  mail@asciiwolf.com
+
+	* Update Czech translation
+
+2025-09-06  Makoto Sakaguchi  ycco34vx@gmail.com
+
+	* Update Japanese translation
+
+2025-02-10  Douglas Kosovic  doug@uq.edu.au
+
+	* properties: ensure NMACertChooser type is around
+
+2024-11-14  Lubomir Rintel  lkundrak@v3.sk
+
+	* gitlab-ci: correct timestamp on dist files
+
+2024-11-14  Lubomir Rintel  lkundrak@v3.sk
+
+	* service: immediately leave validate_one_property() upon validation error
+
+2024-05-12  Scrambled 777  weblate.scrambled777@simplelogin.com
+
+	* Add Hindi translation
+
+2024-01-30  Daniel Mustieles  daniel.mustieles@gmail.com
+
+	* Update Spanish translation
+
+2024-01-09  Andre Klapper  a9016009@gmx.de
+
+	* DOAP: GitLab issue tracker is not a support forum but GNOME Discourse is
+
+2023-12-13  Sabri Ünal  libreajans@gmail.com
+
+	* DOAP: Replace defunct mailing list
+
+2023-11-27  Eivind Næss  eivnaes@yahoo.com
+
+	* Update the news file
+
+2023-11-27  Eivind Næss  eivnaes@yahoo.com
+
+	* Updated ChangeLog file
+
+2023-11-27  Eivind Næss  eivnaes@yahoo.com
+
+	* Bump version to 1.3.2 in configure.ac
+
 2023-11-27  Eivind Næss  eivnaes@yahoo.com
 
 	* Bump version to 1.3.2 in preparation for next release

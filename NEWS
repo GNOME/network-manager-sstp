@@ -1,3 +1,12 @@
+Release 1.3.3: (December 5, 2026)
+* Fix CVE-2026-91838: shell-quote the sstpc arguments passed to pppd
+* Fix CVE-2025-9615: read certificates and keys as the owner of private connections
+* Don't reply twice to failed NeedSecrets calls
+* Fix loading the GTK4 connection editor
+* The pppd link is named nm-sstp-service-<pid> for consistency, distro owners
+  should check their /etc/ppp/ip-up.d/ files for any conflicts
+* Update translations: Slovenian, Georgian, Kazakh, Greek, Czech, Japanese, Hindi and Spanish
+
 Release 1.3.2: (November 27, 2022)
 * Support for compiling against ppp-2.5.0
 * Various build-infrastructure fixes bringing it up to par with the other VPN plugins
