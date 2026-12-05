@@ -1110,6 +1110,12 @@ remove_timeout_handler (NMSstpPlugin *plugin)
     }
 }
 
+/*
+ * D-Bus method handlers: once a handler has replied to @invocation, with a
+ * result or with an error, it must return TRUE (handled). Returning FALSE
+ * makes the generated skeleton reply again with "method not implemented",
+ * to an invocation that the first reply already freed.
+ */
 static gboolean
 handle_need_secrets (NMDBusSstpPpp *object,
                      GDBusMethodInvocation *invocation,
@@ -1138,7 +1144,7 @@ handle_need_secrets (NMDBusSstpPpp *object,
                                                            NM_VPN_PLUGIN_ERROR,
                                                            NM_VPN_PLUGIN_ERROR_INVALID_CONNECTION,
                                                            _("Missing VPN username."));
-            return FALSE;
+            return TRUE;
         }
         password = nm_setting_vpn_get_secret (s_vpn, NM_SSTP_KEY_PASSWORD);
         if (!password || !strlen (password)) {
@@ -1146,7 +1152,7 @@ handle_need_secrets (NMDBusSstpPpp *object,
                                                            NM_VPN_PLUGIN_ERROR,
                                                            NM_VPN_PLUGIN_ERROR_INVALID_CONNECTION,
                                                            _("Missing or invalid VPN password."));
-            return FALSE;
+            return TRUE;
         }
 
         /* Domain is optional */
@@ -1174,7 +1180,7 @@ handle_need_secrets (NMDBusSstpPpp *object,
                                                            NM_VPN_PLUGIN_ERROR,
                                                            NM_VPN_PLUGIN_ERROR_INVALID_CONNECTION,
                                                            _("Missing VPN username."));
-            return FALSE;
+            return TRUE;
         }
 
         if (nm_utils_file_is_private_key (user, &is_encr)) {
@@ -1185,7 +1191,7 @@ handle_need_secrets (NMDBusSstpPpp *object,
                                                                    NM_VPN_PLUGIN_ERROR,
                                                                    NM_VPN_PLUGIN_ERROR_INVALID_CONNECTION,
                                                                    _("Missing or invalid VPN password."));
-                    return FALSE;
+                    return TRUE;
                 }
             } else {
                 password = "";
@@ -1196,7 +1202,7 @@ handle_need_secrets (NMDBusSstpPpp *object,
                                                            NM_VPN_PLUGIN_ERROR,
                                                            NM_VPN_PLUGIN_ERROR_INVALID_CONNECTION,
                                                            _("Invalid private key file"));
-            return FALSE;
+            return TRUE;
         }
 
         nmdbus_sstp_ppp_complete_need_secrets (object, invocation, user, password);
