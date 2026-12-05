@@ -9,4 +9,5 @@ properties/nm-sstp-editor.c
 shared/nm-utils/nm-shared-utils.c
 shared/nm-utils/nm-vpn-plugin-utils.c
 shared/utils.c
+src/nm-sstp-private-file.c
 src/nm-sstp-service.c

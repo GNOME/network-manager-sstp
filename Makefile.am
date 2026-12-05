@@ -99,7 +99,15 @@ src_nm_sstp_service_SOURCES = \
 	shared/nm-service-defines.h \
 	src/nm-sstp-pppd-status.h \
 	src/nm-sstp-service.h \
-	src/nm-sstp-service.c
+	src/nm-sstp-service.c \
+	src/nm-sstp-private-file.h
+if WITH_SAFE_PRIVATE_FILE_ACCESS
+src_nm_sstp_service_SOURCES += src/nm-sstp-private-file.c
+else
+src_nm_sstp_service_SOURCES += src/nm-sstp-private-file-compat.c
+endif
+# Relink when configure switches between the two
+EXTRA_src_nm_sstp_service_DEPENDENCIES = $(top_builddir)/config.status
 src_nm_sstp_service_CPPFLAGS = \
 	$(src_cppflags)
 src_nm_sstp_service_LDADD = \
@@ -308,10 +316,12 @@ $(appdata_DATA): $(appdata_in_files)
 	$(AM_V_GEN)$(MSGFMT) --xml --template $< -d $(top_srcdir)/po -o $@
 endif
 
-nm-sstp-service.name: $(srcdir)/nm-sstp-service.name.in
+# Depends on config.status, as the result of configure goes into the file
+nm-sstp-service.name: $(srcdir)/nm-sstp-service.name.in $(top_builddir)/config.status
 	$(AM_V_GEN) sed -e 's|[@]LIBEXECDIR[@]|$(libexecdir)|g' \
+	    -e 's|[@]SUPPORTS_SAFE_PRIVATE_FILE_ACCESS[@]|@SUPPORTS_SAFE_PRIVATE_FILE_ACCESS@|g' \
 	    -e 's|[@]PLUGINDIR[@]/|@NM_PLUGIN_DIR_NAME_FILE@|g' \
-	    $^ >$@
+	    $(srcdir)/nm-sstp-service.name.in >$@
 
 EXTRA_DIST += \
 	nm-sstp-service.name.in \

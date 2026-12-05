@@ -46,6 +46,7 @@
 #include "utils.h"
 #include "nm-sstp-pppd-status.h"
 #include "nm-sstp-pppd-service-dbus.h"
+#include "nm-sstp-private-file.h"
 #include "nm-utils/nm-shared-utils.h"
 #include "nm-utils/nm-vpn-plugin-macros.h"
 
@@ -68,6 +69,7 @@ typedef struct {
     guint32 ppp_timeout_handler;
     NMConnection *connection;
     NMDBusSstpPpp *dbus_skeleton;
+    char *tls_key_path;     /* private key file given to pppd */
 } NMSstpPluginPrivate;
 
 #define NM_SSTP_PLUGIN_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), NM_TYPE_SSTP_PLUGIN, NMSstpPluginPrivate))
@@ -180,6 +182,57 @@ args_add_utf8safe_str (GPtrArray *args, const char *arg)
     arg_unescaped = nm_utils_str_utf8safe_unescape_cp (arg);
     args_add_str_take (args, arg_unescaped);
     return arg_unescaped;
+}
+
+/*
+ * The user owning a private connection, i.e. the first user listed in
+ * "connection.permissions", or NULL for a connection available to all users.
+ */
+static const char *
+get_connection_permission_user (NMConnection *connection)
+{
+    NMSettingConnection *s_con;
+    const char *ptype;
+    const char *pitem;
+    guint num_perms;
+    guint i;
+
+    s_con = connection ? nm_connection_get_setting_connection (connection) : NULL;
+    if (!s_con)
+        return NULL;
+
+    num_perms = nm_setting_connection_get_num_permissions (s_con);
+    for (i = 0; i < num_perms; i++) {
+        if (!nm_setting_connection_get_permission (s_con, i, &ptype, &pitem, NULL))
+            continue;
+        if (nm_streq0 (ptype, "user"))
+            return pitem;
+    }
+    return NULL;
+}
+
+/*
+ * Get the path of a certificate or key file named in the connection, for use
+ * by sstpc and pppd, which run as root. For a private connection the file is
+ * read on behalf of its owner (CVE-2025-9615), see nm-sstp-private-file.h.
+ *
+ * Returns the path to use (to be freed by the caller), or NULL with @error set.
+ */
+static char *
+access_file (const char *value,
+             const char *user,
+             gboolean do_unescape,
+             GError **error)
+{
+    gs_free char *to_free = NULL;
+    const char *filename = value;
+
+    g_return_val_if_fail (value, NULL);
+
+    if (do_unescape)
+        filename = nm_utils_str_utf8safe_unescape (value, &to_free);
+
+    return nm_sstp_private_file_get (filename, user, error);
 }
 
 /*
@@ -411,6 +464,10 @@ pppd_watch_cb (GPid pid, gint status, gpointer user_data)
     waitpid (priv->pid, NULL, WNOHANG);
     priv->pid = 0;
 
+    /* sstpc and pppd have exited, remove the copies of their files */
+    nm_sstp_private_file_cleanup ();
+    g_clear_pointer (&priv->tls_key_path, g_free);
+
     /* Must be after data->state is set since signals use data->state */
     switch (error) {
     case 16:
@@ -496,6 +553,7 @@ construct_pppd_args (NMSstpPlugin *plugin,
 {
     NMSstpPluginPrivate *priv = NM_SSTP_PLUGIN_GET_PRIVATE (plugin);
     NMConnection *connection = priv->connection;
+    const char *private_user = get_connection_permission_user (connection);
     NMSettingIPConfig *ip4cfg = NULL;
     NMSettingIPConfig *ip6cfg = NULL;
     GPtrArray *args = NULL;
@@ -506,6 +564,10 @@ construct_pppd_args (NMSstpPlugin *plugin,
     gs_free char *pty = NULL;
     gboolean is_pkcs12 = FALSE;
     gboolean is_local_set = FALSE;
+
+    if (private_user && !nm_sstp_private_file_is_supported ())
+        _LOGW ("connection is private to user '%s', but this build reads its files as root "
+               "(libnm without nm_utils_copy_cert_as_user())", private_user);
 
     sstp_binary = nm_find_sstpc ();
     if (!sstp_binary) {
@@ -599,8 +661,12 @@ construct_pppd_args (NMSstpPlugin *plugin,
     /* Get the CA Certificate (if any) */
     value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_CA_CERT);
     if (value && strlen (value)) {
+        char *file = access_file (value, private_user, TRUE, error);
+
+        if (!file)
+            goto error;
         g_ptr_array_add (sstpc_argv, g_strdup ("--ca-cert"));
-        g_ptr_array_add (sstpc_argv, nm_utils_str_utf8safe_unescape_cp (value));
+        g_ptr_array_add (sstpc_argv, file);
     }
 
     /* Add the PTY option, pppd runs this through "/bin/sh -c" */
@@ -756,26 +822,40 @@ construct_pppd_args (NMSstpPlugin *plugin,
 
         value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_USER_CERT);
         if (value && *value) {
+            char *file = access_file (value, private_user, TRUE, error);
+
+            if (!file)
+                goto error;
 #ifdef USE_PPP_EXT_TLS_SETTINGS
             // "pkcs12" is only available in pppd > 2.4.9
-            is_pkcs12 = nm_utils_file_is_pkcs12 (value);
+            is_pkcs12 = nm_utils_file_is_pkcs12 (file);
 #endif // USE_PPP_EXT_TLS_SETTINGS
             g_ptr_array_add (args, (gpointer) g_strdup (is_pkcs12 ? "pkcs12" : "cert"));
-            args_add_utf8safe_str (args, value);
+            args_add_str_take (args, file);
         }
 
-        if (!is_pkcs12) {
-            value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_USER_KEY);
-            if (value && *value) {
+        /* The private key file is also returned to the pppd plugin, which
+         * hands it to pppd, see handle_need_secrets() */
+        g_clear_pointer (&priv->tls_key_path, g_free);
+        value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_USER_KEY);
+        if (value && *value) {
+            priv->tls_key_path = access_file (value, private_user, TRUE, error);
+            if (!priv->tls_key_path)
+                goto error;
+            if (!is_pkcs12) {
                 g_ptr_array_add (args, (gpointer) g_strdup ("key"));
-                args_add_utf8safe_str(args, value);
+                g_ptr_array_add (args, g_strdup (priv->tls_key_path));
             }
         }
 
         value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_CA_CERT);
         if (value && *value) {
+            char *file = access_file (value, private_user, TRUE, error);
+
+            if (!file)
+                goto error;
             g_ptr_array_add (args, (gpointer) g_strdup ("ca"));
-            args_add_utf8safe_str(args, value);
+            args_add_str_take (args, file);
         }
         else {
             g_ptr_array_add (args, (gpointer) g_strdup ("capath"));
@@ -784,8 +864,12 @@ construct_pppd_args (NMSstpPlugin *plugin,
 
         value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_CRL_REVOCATION_FILE);
         if (value && *value) {
+            char *file = access_file (value, private_user, FALSE, error);
+
+            if (!file)
+                goto error;
             g_ptr_array_add (args, (gpointer) g_strdup ("crl"));
-            g_ptr_array_add (args, g_strdup (value));
+            args_add_str_take (args, file);
         }
 
 #ifdef USE_PPP_EXT_TLS_SETTINGS
@@ -957,6 +1041,8 @@ error:
             g_free (args->pdata[i]);
         g_ptr_array_free (args, TRUE);
     }
+    nm_sstp_private_file_cleanup ();
+    g_clear_pointer (&priv->tls_key_path, g_free);
     return NULL;
 }
 
@@ -997,6 +1083,8 @@ nm_sstp_start_pppd_binary (NMSstpPlugin *plugin,
     if (!g_spawn_async (NULL, (char **) pppd_argv->pdata, NULL,
                         G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL, &pid, error)) {
         g_ptr_array_free (pppd_argv, TRUE);
+        nm_sstp_private_file_cleanup ();
+        g_clear_pointer (&priv->tls_key_path, g_free);
         return FALSE;
     }
     g_ptr_array_free (pppd_argv, TRUE);
@@ -1076,8 +1164,11 @@ handle_need_secrets (NMDBusSstpPpp *object,
         return TRUE;
     }
     else {
-        /* In case of certificates, the username is the certificate file */
-        user = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_USER_KEY);
+        /* In case of certificates, the username is the private key file. The
+         * pppd plugin copies it into pppd, which then loads the key from it, so
+         * this must be the file given to pppd: for a private connection the
+         * copy read on behalf of the owner, never the path in the profile. */
+        user = priv->tls_key_path;
         if (!user || !strlen (user)) {
             g_dbus_method_invocation_return_error_literal (invocation,
                                                            NM_VPN_PLUGIN_ERROR,
@@ -1086,7 +1177,7 @@ handle_need_secrets (NMDBusSstpPpp *object,
             return FALSE;
         }
 
-        if (nm_utils_file_is_private_key(user, &is_encr)) {
+        if (nm_utils_file_is_private_key (user, &is_encr)) {
             if (is_encr) {
                 password = nm_setting_vpn_get_secret (s_vpn, NM_SSTP_KEY_TLS_USER_KEY_SECRET);
                 if (!password || !strlen (password)) {
@@ -1327,7 +1418,9 @@ real_need_secrets (NMVpnServicePlugin *plugin,
         /* The private key may require a password */
         key = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_USER_KEY);
         key = nm_utils_str_utf8safe_unescape (key, &key_free);
-        if (nm_utils_file_is_private_key (key, &encrypted) && encrypted &&
+        if (   key
+            && nm_sstp_private_file_is_private_key (key, get_connection_permission_user (connection), &encrypted)
+            && encrypted &&
             !nm_setting_vpn_get_secret (s_vpn, NM_SSTP_KEY_TLS_USER_KEY_SECRET)) {
 
             *setting_name = NM_SETTING_VPN_SETTING_NAME;
@@ -1427,6 +1520,7 @@ dispose (GObject *object)
     }
 
     g_clear_object (&priv->connection);
+    g_clear_pointer (&priv->tls_key_path, g_free);
     G_OBJECT_CLASS (nm_sstp_plugin_parent_class)->dispose (object);
 }
 
@@ -1594,6 +1688,8 @@ main (int argc, char *argv[])
 
     g_main_loop_unref (main_loop);
     g_object_unref (plugin);
+
+    nm_sstp_private_file_cleanup ();
 
     return EXIT_SUCCESS;
 }
