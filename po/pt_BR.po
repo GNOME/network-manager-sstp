@@ -12,140 +12,117 @@
 # Freire de Almeida <laudivan@riseup.net>, 2016.
 # Enrico Nicoletto <hiko@duck.com>, 2021.
 # Matheus Barbosa <mdpb.matheus@gmail.com>, 2022.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: NetworkManager-sstp\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/network-manager-sstp/"
 "issues\n"
-"POT-Creation-Date: 2022-04-11 23:11+0000\n"
-"PO-Revision-Date: 2022-04-15 15:05-0300\n"
-"Last-Translator: Enrico Nicoletto <hiko@duck.com>\n"
-"Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
+"POT-Creation-Date: 2026-12-05 06:09+0000\n"
+"PO-Revision-Date: 2026-12-06 15:02-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Gtranslator 51.0\n"
 "X-Project-Style: gnome\n"
 
-#: ../appdata/network-manager-sstp.metainfo.xml.in.h:1
-msgid "SSTP VPN client"
-msgstr "Cliente VPN SSTP"
-
-#: ../appdata/network-manager-sstp.metainfo.xml.in.h:2
-msgid "Client for SSTP virtual private networks"
-msgstr "Cliente para redes privadas virtuais SSTP"
-
-#: ../appdata/network-manager-sstp.metainfo.xml.in.h:3
-msgid "Support for configuring SSTP virtual private network connections."
-msgstr "Suporte a configuração conexões de rede privada virtual SSTP."
-
-#: ../appdata/network-manager-sstp.metainfo.xml.in.h:4
-msgid ""
-"Compatible with servers following the SSTP specification including the "
-"Microsoft servers."
-msgstr ""
-"Compatível com servidores que seguem a especificação SSTP incluindo os "
-"servidores da Microsoft."
-
-#: ../appdata/network-manager-sstp.metainfo.xml.in.h:5
-msgid "The NetworkManager Developers"
-msgstr "Os desenvolvedores do NetworkManager"
-
-#: ../auth-dialog/main.c:278
+#: ../auth-dialog/main.c:276
 msgid "Authenticate VPN"
 msgstr "Autenticar VPN"
 
-#: ../auth-dialog/main.c:287 ../auth-dialog/main.c:384
+#: ../auth-dialog/main.c:285 ../auth-dialog/main.c:382
 msgid "Certificate password:"
 msgstr "Senha do certificado:"
 
-#: ../auth-dialog/main.c:293
+#: ../auth-dialog/main.c:291
 msgid "_HTTP proxy password:"
 msgstr "Senha do proxy _HTTP:"
 
-#: ../auth-dialog/main.c:370
+#: ../auth-dialog/main.c:368
 #, c-format
 msgid "Authenticate VPN %s"
 msgstr "Autenticar VPN %s"
 
-#: ../auth-dialog/main.c:377 ../properties/nm-sstp-dialog.ui.h:12
+#: ../auth-dialog/main.c:375
 msgid "Password:"
 msgstr "Senha:"
 
-#: ../auth-dialog/main.c:391
+#: ../auth-dialog/main.c:389
 msgid "HTTP proxy password:"
 msgstr "Senha do proxy HTTP:"
 
-#: ../auth-dialog/main.c:506
+#: ../auth-dialog/main.c:504
 #, c-format
 msgid "You need to authenticate to access the Virtual Private Network “%s”."
 msgstr ""
 "Você precisa autenticar-se para acessar a Rede Particular Virtual “%s”."
 
-#: ../properties/advanced-dialog.c:241
+#: ../properties/advanced-dialog.c:249
 msgid "All Available (Default)"
 msgstr "Todas disponíveis (padrão)"
 
-#: ../properties/advanced-dialog.c:245
+#: ../properties/advanced-dialog.c:253
 msgid "128-bit (most secure)"
 msgstr "128 bits (mais seguro)"
 
-#: ../properties/advanced-dialog.c:254
+#: ../properties/advanced-dialog.c:262
 msgid "40-bit (less secure)"
 msgstr "40 bits (menos seguro)"
 
-#: ../properties/advanced-dialog.c:373
+#: ../properties/advanced-dialog.c:381
 msgid "PAP"
 msgstr "PAP"
 
-#: ../properties/advanced-dialog.c:386
+#: ../properties/advanced-dialog.c:394
 msgid "CHAP"
 msgstr "CHAP"
 
-#: ../properties/advanced-dialog.c:398
+#: ../properties/advanced-dialog.c:406
 msgid "MSCHAP"
 msgstr "MSCHAP"
 
-#: ../properties/advanced-dialog.c:410
+#: ../properties/advanced-dialog.c:418
 msgid "MSCHAPv2"
 msgstr "MSCHAP v.2"
 
-#: ../properties/advanced-dialog.c:422
+#: ../properties/advanced-dialog.c:430
 msgid "EAP"
 msgstr "EAP"
 
-#: ../properties/advanced-dialog.c:488
+#: ../properties/advanced-dialog.c:496
 msgid "Don't verify certificate identification"
 msgstr "Não verificar identificação do certificado"
 
-#: ../properties/advanced-dialog.c:496
+#: ../properties/advanced-dialog.c:504
 msgid "Verify subject exactly"
 msgstr "Verificar requerente exatamente"
 
-#: ../properties/advanced-dialog.c:504
+#: ../properties/advanced-dialog.c:512
 msgid "Verify name exactly"
 msgstr "Verificar nome exatamente"
 
-#: ../properties/advanced-dialog.c:512
+#: ../properties/advanced-dialog.c:520
 msgid "Verify name by suffix"
 msgstr "Verificar nome por sufixo"
 
-#: ../properties/advanced-dialog.c:562
+#: ../properties/advanced-dialog.c:570
 msgid "TLS 1.2 (Default)"
 msgstr "TLS 1.2 (Padrão)"
 
-#: ../properties/advanced-dialog.c:570
+#: ../properties/advanced-dialog.c:578
 msgid "TLS 1.3"
 msgstr "TLS 1.3"
 
-#: ../properties/nm-sstp-editor-plugin.c:35
+#: ../properties/nm-sstp-editor-plugin.c:31
 msgid "Secure Socket Tunneling Protocol (SSTP)"
 msgstr "Protocolo de Tunelamento de Soquete Seguro (SSTP)"
 
-#: ../properties/nm-sstp-editor-plugin.c:36
+#: ../properties/nm-sstp-editor-plugin.c:32
 msgid "Compatible with Microsoft and other SSTP VPN servers."
 msgstr "Compatível com servidores Microsoft e outros SSTP VPN."
 
@@ -286,89 +263,99 @@ msgstr "Falha ao inicializar chave privada"
 msgid "Failed read file"
 msgstr "Falha ao ler arquivo"
 
-#: ../shared/utils.c:307
+#: ../shared/utils.c:308
 #, c-format
 msgid "invalid delimiter character '%c'"
 msgstr "caractere delimitador inválido “%c”"
 
-#: ../shared/utils.c:314
+#: ../shared/utils.c:315
 #, c-format
 msgid "invalid non-utf-8 character"
 msgstr "caractere não utf-8 inválido"
 
-#: ../shared/utils.c:343
+#: ../shared/utils.c:344
 #, c-format
 msgid "empty host"
 msgstr "máquina vazia"
 
-#: ../shared/utils.c:355
+#: ../shared/utils.c:356
 #, c-format
 msgid "invalid port"
 msgstr "porta inválida"
 
-#: ../src/nm-sstp-service.c:236
+#: ../src/nm-sstp-private-file.c:68
+#, c-format
+msgid "Failed to rename the copy of '%s': %s"
+msgstr "Falhou ao renomear a cópia de '%s': %s"
+
+#: ../src/nm-sstp-service.c:343
 #, c-format
 msgid "invalid gateway “%s”"
 msgstr "gateway “%s” inválido"
 
-#: ../src/nm-sstp-service.c:250
+#: ../src/nm-sstp-service.c:355
 #, c-format
 msgid "invalid integer property “%s”"
 msgstr "propriedade do inteiro “%s” inválido"
 
-#: ../src/nm-sstp-service.c:260
+#: ../src/nm-sstp-service.c:365
 #, c-format
 msgid "invalid boolean property “%s” (not yes or no)"
 msgstr "propriedade do booleano “%s” inválido (não sim ou não)"
 
-#: ../src/nm-sstp-service.c:267
+#: ../src/nm-sstp-service.c:372
 #, c-format
 msgid "unhandled property “%s” type %s"
 msgstr "propriedade “%s” não-manipulada, tipo %s"
 
-#: ../src/nm-sstp-service.c:278
+#: ../src/nm-sstp-service.c:383
 #, c-format
 msgid "property “%s” invalid or not supported"
 msgstr "propriedade “%s” inválida ou sem suporte"
 
-#: ../src/nm-sstp-service.c:296
+#: ../src/nm-sstp-service.c:401
 msgid "No VPN configuration options."
 msgstr "Sem opções de configuração de VPN."
 
-#: ../src/nm-sstp-service.c:316
+#: ../src/nm-sstp-service.c:421
 #, c-format
 msgid "Missing required option “%s”."
 msgstr "Faltando opção “%s” necessária."
 
-#: ../src/nm-sstp-service.c:486
+#: ../src/nm-sstp-service.c:578
 msgid "Could not find sstp client binary."
 msgstr "Não é possível encontrar binário do cliente sstp."
 
-#: ../src/nm-sstp-service.c:496
+#: ../src/nm-sstp-service.c:588
 msgid "Missing VPN gateway."
 msgstr "Faltando gateway VPN."
 
-#: ../src/nm-sstp-service.c:929
+#: ../src/nm-sstp-service.c:632
+#, c-format
+msgid "invalid proxy port “%s”"
+msgstr "porta proxy inválida “%s”"
+
+#: ../src/nm-sstp-service.c:1071
 msgid "Could not find the pppd binary."
 msgstr "Não é possível encontrar binário do pppd."
 
-#: ../src/nm-sstp-service.c:995 ../src/nm-sstp-service.c:1028
+#: ../src/nm-sstp-service.c:1145 ../src/nm-sstp-service.c:1181
 msgid "Missing VPN username."
 msgstr "Faltando nome de usuário VPN."
 
-#: ../src/nm-sstp-service.c:1003 ../src/nm-sstp-service.c:1039
+#: ../src/nm-sstp-service.c:1153 ../src/nm-sstp-service.c:1192
 msgid "Missing or invalid VPN password."
 msgstr "Senha VPN inválida ou faltando."
 
-#: ../src/nm-sstp-service.c:1050
+#: ../src/nm-sstp-service.c:1203
 msgid "Invalid private key file"
 msgstr "Arquivo de chave privada inválido"
 
-#: ../src/nm-sstp-service.c:1188
+#: ../src/nm-sstp-service.c:1341
 msgid "Invalid or missing SSTP gateway."
 msgstr "Gateway SSTP inválido ou faltando."
 
-#: ../src/nm-sstp-service.c:1249
+#: ../src/nm-sstp-service.c:1402
 msgid ""
 "Could not process the request because the VPN connection settings were "
 "invalid."
@@ -376,23 +363,23 @@ msgstr ""
 "Não foi possível processar a requisição pois as configurações de conexão VPN "
 "eram inválidas."
 
-#: ../src/nm-sstp-service.c:1284
+#: ../src/nm-sstp-service.c:1439
 msgid "Invalid connection type."
 msgstr "Tipo de conexão inválido."
 
-#: ../src/nm-sstp-service.c:1478
+#: ../src/nm-sstp-service.c:1634
 msgid "Don't quit when VPN connection terminates"
 msgstr "Não sair quando finalizar a conexão VPN"
 
-#: ../src/nm-sstp-service.c:1479
+#: ../src/nm-sstp-service.c:1635
 msgid "Enable verbose debug logging (may expose passwords)"
 msgstr "Habilitar registro de depuração detalhado (pode expôr senhas)"
 
-#: ../src/nm-sstp-service.c:1480
+#: ../src/nm-sstp-service.c:1636
 msgid "D-Bus name to use for this instance"
 msgstr "Nome D-Bus a ser usado para essa instância"
 
-#: ../src/nm-sstp-service.c:1501
+#: ../src/nm-sstp-service.c:1657
 msgid ""
 "nm-sstp-service provides integrated SSTP VPN capability (compatible with "
 "Microsoft and other implementations) to NetworkManager."
@@ -400,374 +387,330 @@ msgstr ""
 "nm-sstp-service provê integração SSTP VPN (compatível com Microsoft e outras "
 "implementações) ao NetworkManager."
 
-#: ../properties/nm-sstp-dialog.ui.h:1
-msgid "Default"
-msgstr "Padrão"
+#~ msgid "SSTP VPN client"
+#~ msgstr "Cliente VPN SSTP"
 
-#: ../properties/nm-sstp-dialog.ui.h:2
-msgid "<b>General</b>"
-msgstr "<b>Geral</b>"
+#~ msgid "Client for SSTP virtual private networks"
+#~ msgstr "Cliente para redes privadas virtuais SSTP"
 
-#: ../properties/nm-sstp-dialog.ui.h:3
-msgid ""
-"SSTP server IP or name.\n"
-"config: the first parameter of sstp"
-msgstr ""
-"IP ou nome do servidor SSTP.\n"
-"config: o primeiro parâmetro de sstp"
+#~ msgid "Support for configuring SSTP virtual private network connections."
+#~ msgstr "Suporte a configuração conexões de rede privada virtual SSTP."
 
-#: ../properties/nm-sstp-dialog.ui.h:5
-msgid "_Gateway:"
-msgstr "_Gateway:"
+#~ msgid ""
+#~ "Compatible with servers following the SSTP specification including the "
+#~ "Microsoft servers."
+#~ msgstr ""
+#~ "Compatível com servidores que seguem a especificação SSTP incluindo os "
+#~ "servidores da Microsoft."
 
-#: ../properties/nm-sstp-dialog.ui.h:6
-msgid "<b>Authentication</b>"
-msgstr "<b>Autenticação</b>"
+#~ msgid "The NetworkManager Developers"
+#~ msgstr "Os desenvolvedores do NetworkManager"
 
-#: ../properties/nm-sstp-dialog.ui.h:7
-msgid "CA"
-msgstr "CA"
+#~ msgid "Default"
+#~ msgstr "Padrão"
 
-#: ../properties/nm-sstp-dialog.ui.h:8
-msgid "User"
-msgstr "Usuário"
+#~ msgid "<b>General</b>"
+#~ msgstr "<b>Geral</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:9
-msgid "Username:"
-msgstr "Nome de usuário:"
+#~ msgid ""
+#~ "SSTP server IP or name.\n"
+#~ "config: the first parameter of sstp"
+#~ msgstr ""
+#~ "IP ou nome do servidor SSTP.\n"
+#~ "config: o primeiro parâmetro de sstp"
 
-#: ../properties/nm-sstp-dialog.ui.h:10
-msgid ""
-"Set the name used for authenticating the local system to the peer to "
-"<name>.\n"
-"            config: user <name>"
-msgstr ""
-"Definir o nome usado para autenticar o sistema local ao par como <nome>.\n"
-"            config: user <nome>"
+#~ msgid "_Gateway:"
+#~ msgstr "_Gateway:"
 
-#: ../properties/nm-sstp-dialog.ui.h:13
-msgid "Password passed to SSTP when prompted for it."
-msgstr "Senha passada para SSTP quando lhe for solicitado."
+#~ msgid "<b>Authentication</b>"
+#~ msgstr "<b>Autenticação</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:14
-msgid "Show password"
-msgstr "Mostrar senha"
+#~ msgid "CA"
+#~ msgstr "CA"
 
-#: ../properties/nm-sstp-dialog.ui.h:15
-msgid "NT Domain:"
-msgstr "Domínio NT:"
+#~ msgid "User"
+#~ msgstr "Usuário"
 
-#: ../properties/nm-sstp-dialog.ui.h:16
-msgid ""
-"Append the domain name <domain> to the local host name for authentication "
-"purposes.\n"
-"            config: domain <domain>"
-msgstr ""
-"Anexar o nome de domínio <domínio> ao nome da máquina local para propósitos "
-"de autenticação.\n"
-"            config: domain <domínio>"
+#~ msgid "Username:"
+#~ msgstr "Nome de usuário:"
 
-#: ../properties/nm-sstp-dialog.ui.h:18
-msgid "Type:"
-msgstr "Tipo:"
+#~ msgid ""
+#~ "Set the name used for authenticating the local system to the peer to "
+#~ "<name>.\n"
+#~ "            config: user <name>"
+#~ msgstr ""
+#~ "Definir o nome usado para autenticar o sistema local ao par como <nome>.\n"
+#~ "            config: user <nome>"
 
-#: ../properties/nm-sstp-dialog.ui.h:19
-msgid "Select an authentication mode."
-msgstr "Selecione um modo de autenticação."
+#~ msgid "Password passed to SSTP when prompted for it."
+#~ msgstr "Senha passada para SSTP quando lhe for solicitado."
 
-#: ../properties/nm-sstp-dialog.ui.h:20
-msgid "Ad_vanced..."
-msgstr "A_vançado…"
+#~ msgid "Show password"
+#~ msgstr "Mostrar senha"
 
-#: ../properties/nm-sstp-dialog.ui.h:21
-msgid "SSTP Advanced Options"
-msgstr "Opções avançadas de SSTP"
+#~ msgid "NT Domain:"
+#~ msgstr "Domínio NT:"
 
-#: ../properties/nm-sstp-dialog.ui.h:22
-msgid "<b>SSL Tunnel</b>"
-msgstr "<b>Túnel SSL</b>"
+#~ msgid ""
+#~ "Append the domain name <domain> to the local host name for authentication "
+#~ "purposes.\n"
+#~ "            config: domain <domain>"
+#~ msgstr ""
+#~ "Anexar o nome de domínio <domínio> ao nome da máquina local para "
+#~ "propósitos de autenticação.\n"
+#~ "            config: domain <domínio>"
 
-#: ../properties/nm-sstp-dialog.ui.h:23
-msgid "_Verify certificate type and extended key usage"
-msgstr "_Verificar tipo do certificado e uso de chave estendida"
+#~ msgid "Type:"
+#~ msgstr "Tipo:"
 
-#: ../properties/nm-sstp-dialog.ui.h:24
-msgid ""
-"Require that the peer certificate used for outer SSL tunnel was signed with "
-"a certificate that has a trusted certificate chain, key usage, and extended "
-"key usage based on RFC3280 TLS rules."
-msgstr ""
-"Requer que o certificado do par usado para túnel SSL externo esteja assinado "
-"com um certificado que possui uma cadeia confiável de certificado, uso de "
-"chave e uso de chave estendida baseado nas regras de TLS da RFC3280."
+#~ msgid "Select an authentication mode."
+#~ msgstr "Selecione um modo de autenticação."
 
-#: ../properties/nm-sstp-dialog.ui.h:25
-msgid "_Use TLS hostname extensions"
-msgstr "_Usar extensões de nome de máquina TLS"
+#~ msgid "Ad_vanced..."
+#~ msgstr "A_vançado…"
 
-#: ../properties/nm-sstp-dialog.ui.h:26
-msgid ""
-"Use the gateway name as specified for this connection in the hostname "
-"extensions in the SSL tunnel"
-msgstr ""
-"Usar o nome do gateway conforme especificado para esta conexão nas extensões "
-"de nome de máquina no túnel de SSL"
+#~ msgid "SSTP Advanced Options"
+#~ msgstr "Opções avançadas de SSTP"
 
-#: ../properties/nm-sstp-dialog.ui.h:27
-msgid "<b>Certificate Revocation</b>"
-msgstr "<b>Revogação de Certificado</b>"
+#~ msgid "<b>SSL Tunnel</b>"
+#~ msgstr "<b>Túnel SSL</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:28
-msgid "CRL"
-msgstr "CRL"
+#~ msgid "_Verify certificate type and extended key usage"
+#~ msgstr "_Verificar tipo do certificado e uso de chave estendida"
 
-#: ../properties/nm-sstp-dialog.ui.h:29
-msgid "Connection"
-msgstr "Conexão"
+#~ msgid ""
+#~ "Require that the peer certificate used for outer SSL tunnel was signed "
+#~ "with a certificate that has a trusted certificate chain, key usage, and "
+#~ "extended key usage based on RFC3280 TLS rules."
+#~ msgstr ""
+#~ "Requer que o certificado do par usado para túnel SSL externo esteja "
+#~ "assinado com um certificado que possui uma cadeia confiável de "
+#~ "certificado, uso de chave e uso de chave estendida baseado nas regras de "
+#~ "TLS da RFC3280."
 
-#: ../properties/nm-sstp-dialog.ui.h:30
-msgid "Allow the following authentication methods:"
-msgstr "Permitir os seguintes métodos de autenticação:"
+#~ msgid "_Use TLS hostname extensions"
+#~ msgstr "_Usar extensões de nome de máquina TLS"
 
-#: ../properties/nm-sstp-dialog.ui.h:31
-msgid ""
-"Allow/disable authentication methods.\n"
-"config: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, refuse-eap"
-msgstr ""
-"Permitir/desabilitar métodos de autenticação.\n"
-"config: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, refuse-eap"
+#~ msgid ""
+#~ "Use the gateway name as specified for this connection in the hostname "
+#~ "extensions in the SSL tunnel"
+#~ msgstr ""
+#~ "Usar o nome do gateway conforme especificado para esta conexão nas "
+#~ "extensões de nome de máquina no túnel de SSL"
 
-#: ../properties/nm-sstp-dialog.ui.h:33
-msgid "<b>Security and Compression</b>"
-msgstr "<b>Segurança e compressão</b>"
+#~ msgid "<b>Certificate Revocation</b>"
+#~ msgstr "<b>Revogação de Certificado</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:34
-msgid "Use _Point-to-Point encryption (MPPE)"
-msgstr "Usar criptografia _ponto a ponto (MPPE)"
+#~ msgid "CRL"
+#~ msgstr "CRL"
 
-#: ../properties/nm-sstp-dialog.ui.h:35
-msgid ""
-"Note: MPPE encryption is only available with MSCHAP authentication methods. "
-"To enable this checkbox, select one or more of the MSCHAP authentication "
-"methods: MSCHAP or MSCHAPv2."
-msgstr ""
-"Nota: A criptografia MPPE está disponível apenas com métodos de autenticação "
-"MSCHAP. Para ativar esta opção, selecione um ou mais dos métodos de "
-"autenticação MSCHAP: MSCHAP ou MSCHAPv2."
+#~ msgid "Connection"
+#~ msgstr "Conexão"
 
-#: ../properties/nm-sstp-dialog.ui.h:36
-msgid "_Security:"
-msgstr "_Segurança:"
+#~ msgid "Allow the following authentication methods:"
+#~ msgstr "Permitir os seguintes métodos de autenticação:"
 
-#: ../properties/nm-sstp-dialog.ui.h:37
-msgid ""
-"Require the use of MPPE, with 40/128-bit encryption or all.\n"
-"config: require-mppe, require-mppe-128 or require-mppe-40"
-msgstr ""
-"REquer o usao de MPPE, com criptografia 40/128-bit ou tudo.\n"
-"config: require-mppe, require-mppe-128 or require-mppe-40"
+#~ msgid ""
+#~ "Allow/disable authentication methods.\n"
+#~ "config: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, refuse-"
+#~ "eap"
+#~ msgstr ""
+#~ "Permitir/desabilitar métodos de autenticação.\n"
+#~ "config: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, refuse-"
+#~ "eap"
 
-#: ../properties/nm-sstp-dialog.ui.h:39
-msgid "Allow st_ateful encryption"
-msgstr "Permitir criptogr_afia com monitoração de estado"
+#~ msgid "<b>Security and Compression</b>"
+#~ msgstr "<b>Segurança e compressão</b>"
+
+#~ msgid "Use _Point-to-Point encryption (MPPE)"
+#~ msgstr "Usar criptografia _ponto a ponto (MPPE)"
+
+#~ msgid ""
+#~ "Note: MPPE encryption is only available with MSCHAP authentication "
+#~ "methods. To enable this checkbox, select one or more of the MSCHAP "
+#~ "authentication methods: MSCHAP or MSCHAPv2."
+#~ msgstr ""
+#~ "Nota: A criptografia MPPE está disponível apenas com métodos de "
+#~ "autenticação MSCHAP. Para ativar esta opção, selecione um ou mais dos "
+#~ "métodos de autenticação MSCHAP: MSCHAP ou MSCHAPv2."
+
+#~ msgid "_Security:"
+#~ msgstr "_Segurança:"
+
+#~ msgid ""
+#~ "Require the use of MPPE, with 40/128-bit encryption or all.\n"
+#~ "config: require-mppe, require-mppe-128 or require-mppe-40"
+#~ msgstr ""
+#~ "REquer o usao de MPPE, com criptografia 40/128-bit ou tudo.\n"
+#~ "config: require-mppe, require-mppe-128 or require-mppe-40"
+
+#~ msgid "Allow st_ateful encryption"
+#~ msgstr "Permitir criptogr_afia com monitoração de estado"
 
 # stateful = em estado de conexão (baseei-me em "stateful firewall", do Tanenbaum, Redes de Computadores, 5.ed.)
-#: ../properties/nm-sstp-dialog.ui.h:40
-msgid ""
-"Allow MPPE to use stateful mode. Stateless mode is still attempted first.\n"
-"config: mppe-stateful (when checked)"
-msgstr ""
-"Permite que MPPE use o modo em estado de conexão. O modo sem estado ainda é "
-"a primeira tentativa.\n"
-"config: mppe-stateful (quando marcado)"
+#~ msgid ""
+#~ "Allow MPPE to use stateful mode. Stateless mode is still attempted "
+#~ "first.\n"
+#~ "config: mppe-stateful (when checked)"
+#~ msgstr ""
+#~ "Permite que MPPE use o modo em estado de conexão. O modo sem estado ainda "
+#~ "é a primeira tentativa.\n"
+#~ "config: mppe-stateful (quando marcado)"
 
-#: ../properties/nm-sstp-dialog.ui.h:42
-msgid "Allow _BSD data compression"
-msgstr "Permitir compressão de dados _BSD"
+#~ msgid "Allow _BSD data compression"
+#~ msgstr "Permitir compressão de dados _BSD"
 
-#: ../properties/nm-sstp-dialog.ui.h:43
-msgid ""
-"Allow/disable BSD-Compress compression.\n"
-"config: nobsdcomp (when unchecked)"
-msgstr ""
-"Permitir/desabilitar compressão com BSD-Compress.\n"
-"config: nobsdcomp (quando desmarcado)"
+#~ msgid ""
+#~ "Allow/disable BSD-Compress compression.\n"
+#~ "config: nobsdcomp (when unchecked)"
+#~ msgstr ""
+#~ "Permitir/desabilitar compressão com BSD-Compress.\n"
+#~ "config: nobsdcomp (quando desmarcado)"
 
-#: ../properties/nm-sstp-dialog.ui.h:45
-msgid "Allow _Deflate data compression"
-msgstr "Permitir compressão de dados _Deflate"
+#~ msgid "Allow _Deflate data compression"
+#~ msgstr "Permitir compressão de dados _Deflate"
 
-#: ../properties/nm-sstp-dialog.ui.h:46
-msgid ""
-"Allow/disable Deflate compression.\n"
-"config: nodeflate (when unchecked)"
-msgstr ""
-"Permitir/desabilitar compressão com Deflate.\n"
-"config: nodeflate (quando desmarcado)"
+#~ msgid ""
+#~ "Allow/disable Deflate compression.\n"
+#~ "config: nodeflate (when unchecked)"
+#~ msgstr ""
+#~ "Permitir/desabilitar compressão com Deflate.\n"
+#~ "config: nodeflate (quando desmarcado)"
 
-#: ../properties/nm-sstp-dialog.ui.h:48
-msgid "Use TCP _header compression"
-msgstr "Usar compressão de cabeçal_ho TCP"
+#~ msgid "Use TCP _header compression"
+#~ msgstr "Usar compressão de cabeçal_ho TCP"
 
-#: ../properties/nm-sstp-dialog.ui.h:49
-msgid ""
-"Allow/disable Van Jacobson style TCP/IP header compression in both the "
-"transmit and the receive directions.\n"
-"config: novj (when unchecked)"
-msgstr ""
-"Permitir/desabilitar estilo de compressão de cabeçalho TCP/IP do Van "
-"Jacobson em tanto a transmissão quanto na recepção.\n"
-"config: novj (quando desmarcado)"
+#~ msgid ""
+#~ "Allow/disable Van Jacobson style TCP/IP header compression in both the "
+#~ "transmit and the receive directions.\n"
+#~ "config: novj (when unchecked)"
+#~ msgstr ""
+#~ "Permitir/desabilitar estilo de compressão de cabeçalho TCP/IP do Van "
+#~ "Jacobson em tanto a transmissão quanto na recepção.\n"
+#~ "config: novj (quando desmarcado)"
 
-#: ../properties/nm-sstp-dialog.ui.h:51
-msgid "<b>Echo</b>"
-msgstr "<b>Eco</b>"
+#~ msgid "<b>Echo</b>"
+#~ msgstr "<b>Eco</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:52
-msgid "Send PPP _echo packets"
-msgstr "Enviar pacotes PPP de _eco"
+#~ msgid "Send PPP _echo packets"
+#~ msgstr "Enviar pacotes PPP de _eco"
 
-#: ../properties/nm-sstp-dialog.ui.h:53
-msgid ""
-"Send LCP echo-requests to find out whether peer is alive.\n"
-"config: lcp-echo-failure and lcp-echo-interval"
-msgstr ""
-"Enviar echo-requests LCP para encontrar se o par está vivo.\n"
-"config: lcp-echo-failure e lcp-echo-interval"
+#~ msgid ""
+#~ "Send LCP echo-requests to find out whether peer is alive.\n"
+#~ "config: lcp-echo-failure and lcp-echo-interval"
+#~ msgstr ""
+#~ "Enviar echo-requests LCP para encontrar se o par está vivo.\n"
+#~ "config: lcp-echo-failure e lcp-echo-interval"
 
-#: ../properties/nm-sstp-dialog.ui.h:55
-msgid "<b>Misc</b>"
-msgstr "<b>Misc</b>"
+#~ msgid "<b>Misc</b>"
+#~ msgstr "<b>Misc</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:56
-msgid "Use custom _unit number:"
-msgstr "Usar número de _unidade personalizado:"
+#~ msgid "Use custom _unit number:"
+#~ msgstr "Usar número de _unidade personalizado:"
 
-#: ../properties/nm-sstp-dialog.ui.h:57
-msgid ""
-"Enable custom index for ppp<n> device name.\n"
-"config: unit <n>"
-msgstr ""
-"Habilita índice personalizado para o nome de dispositivo ppp<n>.\n"
-"config: unit <n>"
+#~ msgid ""
+#~ "Enable custom index for ppp<n> device name.\n"
+#~ "config: unit <n>"
+#~ msgstr ""
+#~ "Habilita índice personalizado para o nome de dispositivo ppp<n>.\n"
+#~ "config: unit <n>"
 
-#: ../properties/nm-sstp-dialog.ui.h:59
-msgid "Point-to-Point"
-msgstr "Ponto-a-Ponto"
+#~ msgid "Point-to-Point"
+#~ msgstr "Ponto-a-Ponto"
 
-#: ../properties/nm-sstp-dialog.ui.h:60
-msgid "<b>Identity</b>"
-msgstr "<b>Identidade</b>"
+#~ msgid "<b>Identity</b>"
+#~ msgstr "<b>Identidade</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:61
-msgid ""
-"Use this to override the value specified by the certificate\n"
-"\n"
-"By default, this will be populated, when correct password for certificate is "
-"supplied, with the Microsoft OID for username; or the Subject name of the "
-"certificate when this is not available. "
-msgstr ""
-"Use isto para sobrescrever o valor especificado pelo certificado\n"
-"\n"
-"Por padrão, isso será preenchido quando for fornecida a senha correta para o "
-"certificado, com o Microsoft OID para o nome de usuário; ou o nome do "
-"requerente do certificado quando isso não estiver disponível. "
+#~ msgid ""
+#~ "Use this to override the value specified by the certificate\n"
+#~ "\n"
+#~ "By default, this will be populated, when correct password for certificate "
+#~ "is supplied, with the Microsoft OID for username; or the Subject name of "
+#~ "the certificate when this is not available. "
+#~ msgstr ""
+#~ "Use isto para sobrescrever o valor especificado pelo certificado\n"
+#~ "\n"
+#~ "Por padrão, isso será preenchido quando for fornecida a senha correta "
+#~ "para o certificado, com o Microsoft OID para o nome de usuário; ou o nome "
+#~ "do requerente do certificado quando isso não estiver disponível. "
 
-#: ../properties/nm-sstp-dialog.ui.h:64
-msgid "<b>Certificate Validation</b>"
-msgstr "<b>Validação de Certificado</b>"
+#~ msgid "<b>Certificate Validation</b>"
+#~ msgstr "<b>Validação de Certificado</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:65
-msgid "_Subject Match"
-msgstr "Corresponder _requerente"
+#~ msgid "_Subject Match"
+#~ msgstr "Corresponder _requerente"
 
-#: ../properties/nm-sstp-dialog.ui.h:66
-msgid ""
-"Subject or Common Name to verify server certificate information against. "
-msgstr ""
-"Requerente ou nome comum para verificar informação contra certificado do "
-"servidor. "
+#~ msgid ""
+#~ "Subject or Common Name to verify server certificate information against. "
+#~ msgstr ""
+#~ "Requerente ou nome comum para verificar informação contra certificado do "
+#~ "servidor. "
 
-#: ../properties/nm-sstp-dialog.ui.h:67
-msgid "_Verify Method"
-msgstr "_Verificar método"
+#~ msgid "_Verify Method"
+#~ msgstr "_Verificar método"
 
-#: ../properties/nm-sstp-dialog.ui.h:68
-msgid ""
-"Verify server certificate identification.\n"
-"\n"
-"When enabled, connection will only succeed if the server certificate matches "
-"some expected properties.\n"
-"Matching can either apply to the whole certificate subject (all the "
-"fields),\n"
-"or just the Common Name (CN field).\n"
-"                                    "
-msgstr ""
-"Verificar identificação do certificado do servidor\n"
-"\n"
-"Quando habilitada, conexões só serão efetuadas se o certificado do servidor "
-"corresponder às propriedades esperadas.\n"
-"A verificação pode se aplicar ao requerente completo do certificado (todos "
-"os campos),\n"
-"ou somente ao Nome Comum (campo CN).\n"
-"                                    "
+#~ msgid ""
+#~ "Verify server certificate identification.\n"
+#~ "\n"
+#~ "When enabled, connection will only succeed if the server certificate "
+#~ "matches some expected properties.\n"
+#~ "Matching can either apply to the whole certificate subject (all the "
+#~ "fields),\n"
+#~ "or just the Common Name (CN field).\n"
+#~ "                                    "
+#~ msgstr ""
+#~ "Verificar identificação do certificado do servidor\n"
+#~ "\n"
+#~ "Quando habilitada, conexões só serão efetuadas se o certificado do "
+#~ "servidor corresponder às propriedades esperadas.\n"
+#~ "A verificação pode se aplicar ao requerente completo do certificado "
+#~ "(todos os campos),\n"
+#~ "ou somente ao Nome Comum (campo CN).\n"
+#~ "                                    "
 
-#: ../properties/nm-sstp-dialog.ui.h:74
-msgid ""
-"Require that peer certificate was signed with an explicit key usage and "
-"extended key usage based on RFC3280 TLS rules."
-msgstr ""
-"Requer que o certificado do par esteja assinado com uso de chave explícita e "
-"uso de chave estendida baseado nas regras de TLS da RFC3280."
+#~ msgid ""
+#~ "Require that peer certificate was signed with an explicit key usage and "
+#~ "extended key usage based on RFC3280 TLS rules."
+#~ msgstr ""
+#~ "Requer que o certificado do par esteja assinado com uso de chave "
+#~ "explícita e uso de chave estendida baseado nas regras de TLS da RFC3280."
 
-#: ../properties/nm-sstp-dialog.ui.h:75
-msgid "<b>Compatibility</b>"
-msgstr "<b>Compatibilidade</b>"
+#~ msgid "<b>Compatibility</b>"
+#~ msgstr "<b>Compatibilidade</b>"
 
-#: ../properties/nm-sstp-dialog.ui.h:76
-msgid "_Max TLS Version"
-msgstr "Versão _Máx TLS"
+#~ msgid "_Max TLS Version"
+#~ msgstr "Versão _Máx TLS"
 
-#: ../properties/nm-sstp-dialog.ui.h:77
-msgid ""
-"Use this to control the maximum supported EAP-TLS version. Default is TLS "
-"1.2, and use of TLS 1.3 is considered experimental at this point."
-msgstr ""
-"Use isso para controlar a versão máxima suportada de EAP-TLS. A padrão é TLS "
-"1.2, e o uso da TLS 1.3 é considerada experimental neste ponto."
+#~ msgid ""
+#~ "Use this to control the maximum supported EAP-TLS version. Default is TLS "
+#~ "1.2, and use of TLS 1.3 is considered experimental at this point."
+#~ msgstr ""
+#~ "Use isso para controlar a versão máxima suportada de EAP-TLS. A padrão é "
+#~ "TLS 1.2, e o uso da TLS 1.3 é considerada experimental neste ponto."
 
-#: ../properties/nm-sstp-dialog.ui.h:78
-msgid "TLS Authentication"
-msgstr "Autenticação TLS"
+#~ msgid "TLS Authentication"
+#~ msgstr "Autenticação TLS"
 
-#: ../properties/nm-sstp-dialog.ui.h:79
-msgid "Address:"
-msgstr "Endereço:"
+#~ msgid "Address:"
+#~ msgstr "Endereço:"
 
-#: ../properties/nm-sstp-dialog.ui.h:80
-msgid "Port:"
-msgstr "Porta:"
+#~ msgid "Port:"
+#~ msgstr "Porta:"
 
-#: ../properties/nm-sstp-dialog.ui.h:81
-msgid "0"
-msgstr "0"
+#~ msgid "0"
+#~ msgstr "0"
 
-#: ../properties/nm-sstp-dialog.ui.h:82
-msgid "Show Password"
-msgstr "Mostrar senha"
+#~ msgid "Show Password"
+#~ msgstr "Mostrar senha"
 
-#: ../properties/nm-sstp-dialog.ui.h:83
-msgid "Proxy"
-msgstr "Proxy"
+#~ msgid "Proxy"
+#~ msgstr "Proxy"
 
-#: ../properties/nm-sstp-dialog.ui.h:84
-msgid "Advanced Properties"
-msgstr "Propriedades avançadas"
+#~ msgid "Advanced Properties"
+#~ msgstr "Propriedades avançadas"
 
-#: ../properties/nm-sstp-dialog.ui.h:85
-msgid "_Cancel"
-msgstr "_Cancelar"
+#~ msgid "_Cancel"
+#~ msgstr "_Cancelar"
 
-#: ../properties/nm-sstp-dialog.ui.h:86
-msgid "_Apply"
-msgstr "_Aplicar"
+#~ msgid "_Apply"
+#~ msgstr "_Aplicar"
