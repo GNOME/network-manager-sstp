@@ -4,6 +4,13 @@
 # If things don't seem to work, this can help:
 # https://gitlab.gnome.org/GNOME/network-manager-sstp/-/ci/lint
 
+# Import the necessary stuff for a CI release:
+# https://handbook.gnome.org/maintainers/release-pipeline.html
+include:
+  - component: "gitlab.gnome.org/GNOME/citemplates/release-service@master"
+    inputs:
+      dist-job-name: "release-dist"
+
 .fedora_deps: &fedora_deps
   before_script:
     - dnf -y install $EXTRA_PACKAGES
@@ -29,7 +36,7 @@
 .dist: &dist
   stage: test
   dependencies:
-    - fedora44_dist
+    - release-dist
   variables:
     GIT_STRATEGY: none
 
@@ -37,7 +44,7 @@
   <<: *fedora_deps
   <<: *dist
   script:
-    - tar xJf NetworkManager-sstp-*.tar.xz
+    - tar xJf public-dist/NetworkManager-sstp-*.tar.xz
     - cd NetworkManager-sstp-*/
     # Sometimes the CI builder clocks are skewed.
     # Make sure the dst files are not from future.
@@ -50,7 +57,7 @@
     - make -j uninstall
 
 # Roll the distribution tarball
-fedora44_dist:
+release-dist:
   <<: *fedora_deps
   image: fedora:44
   stage: build
@@ -61,9 +68,12 @@ fedora44_dist:
       gtk4-devel
     - sh autogen.sh
     - make -j dist
+    - for f in *.tar.xz; do sha256sum "$f" > "$f".sha256sum; done
+    - mkdir public-dist
+    - mv *.{tar.xz,tar.xz.sha256sum} public-dist
   artifacts:
     paths:
-      - "*.tar.xz"
+      - public-dist
 
 # Test on the oldest supported Fedora without Gtk4
 fedora_44_from_dist:
