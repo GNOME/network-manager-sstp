@@ -463,12 +463,19 @@ main (int argc, char *argv[])
     bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
     textdomain (GETTEXT_PACKAGE);
 
-    gtk_init (&argc, &argv);
-
     context = g_option_context_new ("- sstp auth dialog");
     g_option_context_add_main_entries (context, entries, GETTEXT_PACKAGE);
+    g_option_context_add_group (context, gtk_get_option_group (FALSE));
     g_option_context_parse (context, &argc, &argv, NULL);
     g_option_context_free (context);
+
+    /* External UI mode (e.g. nmcli --ask) only prints a keyfile to stdout and
+     * must work without a display, so only initialize GTK for the dialog.
+     */
+    if (!external_ui_mode && !gtk_init_check (&argc, &argv)) {
+        fprintf (stderr, "Failed to initialize GTK, is a display available?\n");
+        return 1;
+    }
 
     if (!vpn_uuid || !vpn_service || !vpn_name) {
         fprintf (stderr, "A connection UUID, name, and VPN plugin service name are required.\n");
