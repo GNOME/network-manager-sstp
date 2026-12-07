@@ -837,22 +837,22 @@ advanced_dialog_new_hash_from_dialog (GtkWidget *dialog, GError **error)
     
     cert = NMA_CERT_CHOOSER (gtk_builder_get_object (builder, "tls_ca_cert_chooser"));
     if (cert) {
-        value = nma_cert_chooser_get_cert(cert, &scheme);
-        if (value && strlen (value)) {
-            g_hash_table_insert (hash,
-                                 g_strdup (NM_SSTP_KEY_CA_CERT),
-                                 (char*) value);
-        }
+        char *file = nma_cert_chooser_get_cert (cert, &scheme);
+
+        if (file && file[0])
+            g_hash_table_insert (hash, g_strdup (NM_SSTP_KEY_CA_CERT), file);
+        else
+            g_free (file);
     }
 
     cert = NMA_CERT_CHOOSER (gtk_builder_get_object (builder, "tls_crl_cert_chooser"));
     if (cert) {
-        value = nma_cert_chooser_get_cert(cert, &scheme);
-        if (value && strlen (value)) {
-            g_hash_table_insert (hash,
-                                 g_strdup (NM_SSTP_KEY_CRL_REVOCATION_FILE),
-                                 (char*) value);
-        }
+        char *file = nma_cert_chooser_get_cert (cert, &scheme);
+
+        if (file && file[0])
+            g_hash_table_insert (hash, g_strdup (NM_SSTP_KEY_CRL_REVOCATION_FILE), file);
+        else
+            g_free (file);
     }
 
 
@@ -1018,7 +1018,7 @@ advanced_dialog_new_hash_from_dialog (GtkWidget *dialog, GError **error)
 
     /* Proxy support */
     widget = GTK_WIDGET (gtk_builder_get_object (builder, "proxy_server_entry"));
-    value = (char *) gtk_editable_get_text (GTK_EDITABLE (widget));
+    value = gtk_editable_get_text (GTK_EDITABLE (widget));
     if (value && strlen(value))
     {
         NMSettingSecretFlags pw_flags;
@@ -1034,7 +1034,7 @@ advanced_dialog_new_hash_from_dialog (GtkWidget *dialog, GError **error)
         }
         
         widget = GTK_WIDGET (gtk_builder_get_object (builder, "proxy_username_entry"));
-        value = (char *) gtk_editable_get_text (GTK_EDITABLE (widget));
+        value = gtk_editable_get_text (GTK_EDITABLE (widget));
         if (value && strlen (value)) {
             g_hash_table_insert (hash,
                                  g_strdup (NM_SSTP_KEY_PROXY_USER),
@@ -1042,7 +1042,7 @@ advanced_dialog_new_hash_from_dialog (GtkWidget *dialog, GError **error)
         }
         
         widget = GTK_WIDGET (gtk_builder_get_object (builder, "proxy_password_entry"));
-        value = (char *) gtk_editable_get_text (GTK_EDITABLE (widget));
+        value = gtk_editable_get_text (GTK_EDITABLE (widget));
         if (value && strlen (value)) {
             g_hash_table_insert (hash,
                                  g_strdup (NM_SSTP_KEY_PROXY_PASSWORD),
