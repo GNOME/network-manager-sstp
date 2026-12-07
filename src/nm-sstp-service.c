@@ -292,10 +292,30 @@ validate_gateway (const char *gateway)
     return TRUE;
 }
 
+/*
+ * TRUE if @value contains an ASCII control character (e.g. a newline), also
+ * one written as an escape sequence, as the values of some properties are
+ * unescaped with nm_utils_str_utf8safe_unescape() before they are used.
+ */
+static gboolean
+str_has_ctrl_chars (const char *value)
+{
+    gs_free char *to_free = NULL;
+    const char *p = nm_utils_str_utf8safe_unescape (value, &to_free);
+
+    for (; *p; p++) {
+        if ((guchar) *p < ' ' || *p == 0x7f)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 typedef struct ValidateInfo {
     const ValidProperty *table;
     GError **error;
     gboolean have_items;
+    /* Reject control characters in string values */
+    gboolean no_ctrl_chars;
 } ValidateInfo;
 
 static void
@@ -322,13 +342,21 @@ validate_one_property (const char *key, const char *value, gpointer user_data)
 
         switch (prop.type) {
         case G_TYPE_STRING:
+            if (info->no_ctrl_chars && str_has_ctrl_chars (value)) {
+                g_set_error (info->error,
+                             NM_VPN_PLUGIN_ERROR,
+                             NM_VPN_PLUGIN_ERROR_BAD_ARGUMENTS,
+                             _("property “%s” contains control characters"),
+                             key);
+                return;
+            }
             if (   !strcmp (prop.name, NM_SSTP_KEY_GATEWAY)
                 && !validate_gateway (value)) {
                 g_set_error (info->error,
                              NM_VPN_PLUGIN_ERROR,
                              NM_VPN_PLUGIN_ERROR_BAD_ARGUMENTS,
                              _("invalid gateway “%s”"),
-                             key);
+                             value);
                 return;
             }
             return; /* valid */
@@ -376,7 +404,7 @@ static gboolean
 nm_sstp_properties_validate (NMSettingVpn *s_vpn,
                              GError **error)
 {
-    ValidateInfo info = { &valid_properties[0], error, FALSE };
+    ValidateInfo info = { &valid_properties[0], error, FALSE, TRUE };
     int i;
 
     nm_setting_vpn_foreach_data_item (s_vpn, validate_one_property, &info);
@@ -418,7 +446,7 @@ static gboolean
 nm_sstp_secrets_validate (NMSettingVpn *s_vpn, GError **error)
 {
     GError *validate_error = NULL;
-    ValidateInfo info = { &valid_secrets[0], &validate_error, FALSE };
+    ValidateInfo info = { &valid_secrets[0], &validate_error, FALSE, FALSE };
 
     nm_setting_vpn_foreach_secret (s_vpn, validate_one_property, &info);
     if (validate_error) {
