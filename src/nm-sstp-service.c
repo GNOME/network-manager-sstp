@@ -520,6 +520,26 @@ nm_find_sstpc (void)
     return *sstp_binary;
 }
 
+/*
+ * Whether sstpc accepts @option, as listed in its --help output. Used for
+ * options added in later sstp-client versions, which older ones reject.
+ */
+static gboolean
+sstpc_has_option (const char *sstp_binary, const char *option)
+{
+    const char *argv[] = { sstp_binary, "--help", NULL };
+    gs_free char *out = NULL;
+    gs_free char *pattern = NULL;
+
+    if (!g_spawn_sync (NULL, (char **) argv, NULL,
+                       G_SPAWN_STDERR_TO_DEV_NULL | G_SPAWN_CLOEXEC_PIPES,
+                       NULL, NULL, &out, NULL, NULL, NULL))
+        return FALSE;
+
+    pattern = g_strdup_printf (" %s ", option);
+    return out && strstr (out, pattern);
+}
+
 static gboolean
 pppd_timed_out (gpointer user_data)
 {
@@ -593,10 +613,15 @@ construct_pppd_args (NMSstpPlugin *plugin,
     if (value && !strcmp (value, "yes"))
         g_ptr_array_add (sstpc_argv, g_strdup ("--cert-warn"));
 
-    /* Enable TLS hostname extensions */
+    /* TLS server name indication (SNI). sstp-client >= 1.0.21 sends it by
+     * default and has --no-tls-ext to turn it off; older versions only send
+     * it with --tls-ext, and don't know --no-tls-ext. */
     value = nm_setting_vpn_get_data_item (s_vpn, NM_SSTP_KEY_TLS_EXT_ENABLE);
     if (value && !strcmp (value, "yes"))
         g_ptr_array_add (sstpc_argv, g_strdup ("--tls-ext"));
+    else if (   value && !strcmp (value, "no")
+             && sstpc_has_option (sstp_binary, "--no-tls-ext"))
+        g_ptr_array_add (sstpc_argv, g_strdup ("--no-tls-ext"));
 
     g_ptr_array_add (sstpc_argv, g_strdup ("--nolaunchpppd"));
 
