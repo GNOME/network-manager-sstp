@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright Lubomir Rintel 2016 -->
 <component type="addon">
-  <id>network-manager-sstp</id>
-  <project_license>GPL-2.0+</project_license>
+  <id>org.freedesktop.NetworkManager.sstp</id>
+  <project_license>GPL-2.0-or-later</project_license>
   <metadata_license>CC0-1.0</metadata_license>
   <extends>nm-connection-editor.desktop</extends>
   <extends>gnome-control-center.desktop</extends>
@@ -19,7 +19,7 @@
   </keywords>
 
   <description>
-    <p>Support for configuring SSTP virtual private network connections.</p>
+    <p>Support for configuring and managing SSTP based virtual private network connections in NetworkManager.</p>
     <p>Compatible with servers following the SSTP specification including the Microsoft servers.</p>
   </description>
 
@@ -38,5 +38,10 @@
   <url type="bugtracker">https://gitlab.gnome.org/GNOME/network-manager-sstp/-/issues</url>
   <update_contact>eivnaes@yahoo.com</update_contact>
   <translation type="gettext">NetworkManager-sstp</translation>
-  <developer_name>The NetworkManager Developers</developer_name>
+  <developer id="org.freedesktop.networkmanager_sstp">
+    <name>The NetworkManager-SSTP Developers</name>
+  </developer>
+  <provides>
+    <id>network-manager-sstp</id>
+  </provides>
 </component>
