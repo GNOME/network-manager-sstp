@@ -328,7 +328,7 @@ validate_one_property (const char *key, const char *value, gpointer user_data)
                              NM_VPN_PLUGIN_ERROR,
                              NM_VPN_PLUGIN_ERROR_BAD_ARGUMENTS,
                              _("invalid gateway “%s”"),
-                             key);
+                             value);
                 return;
             }
             return; /* valid */
