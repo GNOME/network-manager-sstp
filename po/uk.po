@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: NetworkManager sstp\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/network-manager-sstp/iss"
 "ues\n"
-"POT-Creation-Date: 2026-12-05 06:09+0000\n"
-"PO-Revision-Date: 2026-12-06 21:30+0200\n"
+"POT-Creation-Date: 2026-12-07 20:14+0000\n"
+"PO-Revision-Date: 2026-12-08 15:38+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -21,151 +21,151 @@ msgstr ""
 "=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Lokalize 25.12.1\n"
 
-#: ../auth-dialog/main.c:276
+#: ../auth-dialog/main.c:263
 msgid "Authenticate VPN"
 msgstr "Автентифікація VPN"
 
-#: ../auth-dialog/main.c:285 ../auth-dialog/main.c:382
+#: ../auth-dialog/main.c:272 ../auth-dialog/main.c:369
 msgid "Certificate password:"
 msgstr "Пароль сертифіката:"
 
-#: ../auth-dialog/main.c:291
+#: ../auth-dialog/main.c:278
 msgid "_HTTP proxy password:"
 msgstr "П_ароль проксі-сервера HTTP:"
 
-#: ../auth-dialog/main.c:368
+#: ../auth-dialog/main.c:355
 #, c-format
 msgid "Authenticate VPN %s"
 msgstr "Автентифікація VPN %s"
 
-#: ../auth-dialog/main.c:375
+#: ../auth-dialog/main.c:362
 msgid "Password:"
 msgstr "Пароль:"
 
-#: ../auth-dialog/main.c:389
+#: ../auth-dialog/main.c:376
 msgid "HTTP proxy password:"
 msgstr "Пароль HTTP proxy:"
 
-#: ../auth-dialog/main.c:504
+#: ../auth-dialog/main.c:498
 #, c-format
 msgid "You need to authenticate to access the Virtual Private Network “%s”."
 msgstr ""
 "Вам слід пройти розпізнавання для отримання доступу до віртуальної приватної "
 "мережі «%s»."
 
-#: ../properties/advanced-dialog.c:249
+#: ../properties/advanced-dialog.c:234
 msgid "All Available (Default)"
 msgstr "Усі доступні (типово)"
 
-#: ../properties/advanced-dialog.c:253
+#: ../properties/advanced-dialog.c:238
 msgid "128-bit (most secure)"
 msgstr "128 біт (найбільш захищене)"
 
-#: ../properties/advanced-dialog.c:262
+#: ../properties/advanced-dialog.c:247
 msgid "40-bit (less secure)"
 msgstr "40 біт (менш захищене)"
 
-#: ../properties/advanced-dialog.c:381
+#: ../properties/advanced-dialog.c:366
 msgid "PAP"
 msgstr "PAP"
 
-#: ../properties/advanced-dialog.c:394
+#: ../properties/advanced-dialog.c:379
 msgid "CHAP"
 msgstr "CHAP"
 
-#: ../properties/advanced-dialog.c:406
+#: ../properties/advanced-dialog.c:391
 msgid "MSCHAP"
 msgstr "MSCHAP"
 
-#: ../properties/advanced-dialog.c:418
+#: ../properties/advanced-dialog.c:403
 msgid "MSCHAPv2"
 msgstr "MSCHAPv2"
 
-#: ../properties/advanced-dialog.c:430
+#: ../properties/advanced-dialog.c:415
 msgid "EAP"
 msgstr "EAP"
 
-#: ../properties/advanced-dialog.c:496
+#: ../properties/advanced-dialog.c:481
 msgid "Don't verify certificate identification"
 msgstr "Не перевіряти ідентифікацію сертифіката"
 
-#: ../properties/advanced-dialog.c:504
+#: ../properties/advanced-dialog.c:489
 msgid "Verify subject exactly"
 msgstr "Перевіряти призначення точно"
 
-#: ../properties/advanced-dialog.c:512
+#: ../properties/advanced-dialog.c:497
 msgid "Verify name exactly"
 msgstr "Перевіряти назву точно"
 
-#: ../properties/advanced-dialog.c:520
+#: ../properties/advanced-dialog.c:505
 msgid "Verify name by suffix"
 msgstr "Перевіряти назву за суфіксом"
 
-#: ../properties/advanced-dialog.c:570
+#: ../properties/advanced-dialog.c:555
 msgid "TLS 1.2 (Default)"
 msgstr "TLS 1.2 (типова)"
 
-#: ../properties/advanced-dialog.c:578
+#: ../properties/advanced-dialog.c:563
 msgid "TLS 1.3"
 msgstr "TLS 1.3"
 
-#: ../properties/nm-sstp-editor-plugin.c:31
+#: ../properties/nm-sstp-editor-plugin.c:16
 msgid "Secure Socket Tunneling Protocol (SSTP)"
 msgstr "Протокол тунелювання із безпечними сокетами (SSTP)"
 
-#: ../properties/nm-sstp-editor-plugin.c:32
+#: ../properties/nm-sstp-editor-plugin.c:17
 msgid "Compatible with Microsoft and other SSTP VPN servers."
 msgstr "Сумісний з серверами Microsoft та іншими серверами SSTP VPN."
 
-#: ../properties/nm-sstp-editor.c:313 ../properties/nm-sstp-editor.c:341
+#: ../properties/nm-sstp-editor.c:299 ../properties/nm-sstp-editor.c:327
 #, c-format
 msgid "file is not a certificate"
 msgstr "файл не є сертифікатом"
 
-#: ../properties/nm-sstp-editor.c:364
+#: ../properties/nm-sstp-editor.c:350
 #, c-format
 msgid "file is not a private key"
 msgstr "файл не є закритим ключем"
 
-#: ../properties/nm-sstp-editor.c:589
+#: ../properties/nm-sstp-editor.c:575
 msgid "Certificates (TLS)"
 msgstr "Сертифікати (TLS)"
 
-#: ../properties/nm-sstp-editor.c:599
+#: ../properties/nm-sstp-editor.c:585
 msgid "Password"
 msgstr "Пароль"
 
-#: ../shared/nm-utils/nm-shared-utils.c:946
+#: ../shared/nm-utils/nm-shared-utils.c:932
 #, c-format
 msgid "object class '%s' has no property named '%s'"
 msgstr "у класі об’єктів «%s» немає властивості із назвою «%s»"
 
-#: ../shared/nm-utils/nm-shared-utils.c:953
+#: ../shared/nm-utils/nm-shared-utils.c:939
 #, c-format
 msgid "property '%s' of object class '%s' is not writable"
 msgstr "властивість «%s» класу об'єктів «%s» є непридатною до запису"
 
-#: ../shared/nm-utils/nm-shared-utils.c:960
+#: ../shared/nm-utils/nm-shared-utils.c:946
 #, c-format
 msgid ""
 "construct property \"%s\" for object '%s' can't be set after construction"
 msgstr ""
 "властивість construct «%s» об'єкта «%s» не можна встановлювати після побудови"
 
-#: ../shared/nm-utils/nm-shared-utils.c:968
+#: ../shared/nm-utils/nm-shared-utils.c:954
 #, c-format
 msgid "'%s::%s' is not a valid property name; '%s' is not a GObject subtype"
 msgstr ""
 "«%s::%s» не є коректною назвою властивості; «%s» не є підтипом GObject"
 
-#: ../shared/nm-utils/nm-shared-utils.c:977
+#: ../shared/nm-utils/nm-shared-utils.c:963
 #, c-format
 msgid "unable to set property '%s' of type '%s' from value of type '%s'"
 msgstr ""
 "не вдалося встановити значення властивості «%s» типу «%s» на основі значення "
 "типу «%s»"
 
-#: ../shared/nm-utils/nm-shared-utils.c:988
+#: ../shared/nm-utils/nm-shared-utils.c:974
 #, c-format
 msgid ""
 "value \"%s\" of type '%s' is invalid or out of range for property '%s' of "
@@ -174,203 +174,208 @@ msgstr ""
 "значення «%s» типу «%s» є некоректним для властивості «%s» типу «%s» або не "
 "належить до припустимого діапазону значень"
 
-#: ../shared/nm-utils/nm-vpn-plugin-utils.c:69
+#: ../shared/nm-utils/nm-vpn-plugin-utils.c:55
 #, c-format
 msgid "unable to get editor plugin name: %s"
 msgstr "не вдалося отримати назву додатка до редактора: %s"
 
-#: ../shared/nm-utils/nm-vpn-plugin-utils.c:103
+#: ../shared/nm-utils/nm-vpn-plugin-utils.c:89
 #, c-format
 msgid "missing plugin file \"%s\""
 msgstr "не вистачає файла додатка «%s»"
 
-#: ../shared/nm-utils/nm-vpn-plugin-utils.c:109
+#: ../shared/nm-utils/nm-vpn-plugin-utils.c:95
 #, c-format
 msgid "cannot load editor plugin: %s"
 msgstr "не вдалося завантажити додаток до редактора: %s"
 
-#: ../shared/nm-utils/nm-vpn-plugin-utils.c:118
+#: ../shared/nm-utils/nm-vpn-plugin-utils.c:104
 #, c-format
 msgid "cannot load factory %s from plugin: %s"
 msgstr "не вдалося завантажити обробник %s з додатка: %s"
 
-#: ../shared/nm-utils/nm-vpn-plugin-utils.c:144
+#: ../shared/nm-utils/nm-vpn-plugin-utils.c:130
 msgid "unknown error creating editor instance"
 msgstr "невідома помилка під час створення екземпляра редактора"
 
-#: ../shared/utils.c:58
+#: ../shared/utils.c:45
 msgid "Failed to initialize the crypto engine"
 msgstr "Не вдалося ініціалізувати рушій шифрування"
 
-#: ../shared/utils.c:85
+#: ../shared/utils.c:72
 #, c-format
 msgid "Failed to get subject name"
 msgstr "Не вдалося отримати ім'я отримувача"
 
-#: ../shared/utils.c:121 ../shared/utils.c:135
+#: ../shared/utils.c:108 ../shared/utils.c:122
 #, c-format
 msgid "Failed to load certificate"
 msgstr "Не вдалося завантажити сертифікат"
 
-#: ../shared/utils.c:128
+#: ../shared/utils.c:115
 #, c-format
 msgid "Failed to initialize certificate"
 msgstr "Не вдалося ініціалізувати сертифікат"
 
-#: ../shared/utils.c:185
+#: ../shared/utils.c:172
 #, c-format
 msgid "Failed to parse pkcs12 file"
 msgstr "Не вдалося обробити файл pkcs12"
 
-#: ../shared/utils.c:191
+#: ../shared/utils.c:178
 #, c-format
 msgid "Failed to import pkcs12 file"
 msgstr "Не вдалося імпортувати файл pkcs12"
 
-#: ../shared/utils.c:198
+#: ../shared/utils.c:185
 #, c-format
 msgid "Failed to initialize pkcs12 structure"
 msgstr "Не вдалося ініціалізувати структуру pkcs12"
 
-#: ../shared/utils.c:205
+#: ../shared/utils.c:192
 #, c-format
 msgid "Failed to read file"
 msgstr "Не вдалося прочитати файл"
 
-#: ../shared/utils.c:239
+#: ../shared/utils.c:226
 #, c-format
 msgid "Failed to decrypt private key"
 msgstr "Не вдалося розшифрувати закритий ключ"
 
-#: ../shared/utils.c:249
+#: ../shared/utils.c:236
 #, c-format
 msgid "Failed to initialize private key"
 msgstr "Не вдалося ініціалізувати закритий ключ"
 
-#: ../shared/utils.c:257
+#: ../shared/utils.c:244
 #, c-format
 msgid "Failed read file"
 msgstr "Не вдалося прочитати файл"
 
-#: ../shared/utils.c:308
+#: ../shared/utils.c:295
 #, c-format
 msgid "invalid delimiter character '%c'"
 msgstr "некоректний символ-роздільник «%c»"
 
-#: ../shared/utils.c:315
+#: ../shared/utils.c:302
 #, c-format
 msgid "invalid non-utf-8 character"
 msgstr "некоректний символ, який не є символом utf-8"
 
-#: ../shared/utils.c:344
+#: ../shared/utils.c:331
 #, c-format
 msgid "empty host"
 msgstr "порожній вузол"
 
-#: ../shared/utils.c:356
+#: ../shared/utils.c:343
 #, c-format
 msgid "invalid port"
 msgstr "некоректний порт"
 
-#: ../src/nm-sstp-private-file.c:68
+#: ../src/nm-sstp-private-file.c:59
 #, c-format
 msgid "Failed to rename the copy of '%s': %s"
 msgstr "Не вдалося перейменувати копію «%s»: %s"
 
-#: ../src/nm-sstp-service.c:343
+#: ../src/nm-sstp-service.c:349
+#, c-format
+#| msgid "property “%s” invalid or not supported"
+msgid "property “%s” contains control characters"
+msgstr "властивість «%s» містить керівні символи"
+
+#: ../src/nm-sstp-service.c:358
 #, c-format
 msgid "invalid gateway “%s”"
 msgstr "некоректний шлюз «%s»"
 
-#: ../src/nm-sstp-service.c:355
+#: ../src/nm-sstp-service.c:370
 #, c-format
 msgid "invalid integer property “%s”"
 msgstr "некоректна цілочисельна властивість «%s»"
 
-#: ../src/nm-sstp-service.c:365
+#: ../src/nm-sstp-service.c:380
 #, c-format
 msgid "invalid boolean property “%s” (not yes or no)"
 msgstr ""
 "некоректна булева властивість «%s» (має значення, яке відрізняється від "
 "«yes» або «no»)"
 
-#: ../src/nm-sstp-service.c:372
+#: ../src/nm-sstp-service.c:387
 #, c-format
 msgid "unhandled property “%s” type %s"
 msgstr "непридатна до обробки властивість «%s» типу %s"
 
-#: ../src/nm-sstp-service.c:383
+#: ../src/nm-sstp-service.c:398
 #, c-format
 msgid "property “%s” invalid or not supported"
 msgstr "властивість «%s» є некоректною або її підтримки не передбачено"
 
-#: ../src/nm-sstp-service.c:401
+#: ../src/nm-sstp-service.c:416
 msgid "No VPN configuration options."
 msgstr "Немає параметрів налаштування VPN."
 
-#: ../src/nm-sstp-service.c:421
+#: ../src/nm-sstp-service.c:436
 #, c-format
 msgid "Missing required option “%s”."
 msgstr "Пропущено обов'язковий параметр «%s»."
 
-#: ../src/nm-sstp-service.c:578
+#: ../src/nm-sstp-service.c:613
 msgid "Could not find sstp client binary."
 msgstr "Не вдалося знайти клієнтський виконуваний файл sstp."
 
-#: ../src/nm-sstp-service.c:588
+#: ../src/nm-sstp-service.c:623
 msgid "Missing VPN gateway."
 msgstr "Не вказано шлюз VPN."
 
-#: ../src/nm-sstp-service.c:632
+#: ../src/nm-sstp-service.c:672
 #, c-format
-#| msgid "invalid integer property “%s”"
 msgid "invalid proxy port “%s”"
 msgstr "некоректний порт проксі «%s»"
 
-#: ../src/nm-sstp-service.c:1071
+#: ../src/nm-sstp-service.c:1111
 msgid "Could not find the pppd binary."
 msgstr "Не вдалося знайти виконуваний файл pppd."
 
-#: ../src/nm-sstp-service.c:1145 ../src/nm-sstp-service.c:1181
+#: ../src/nm-sstp-service.c:1185 ../src/nm-sstp-service.c:1221
 msgid "Missing VPN username."
 msgstr "Пропущено ім'я користувача VPN."
 
-#: ../src/nm-sstp-service.c:1153 ../src/nm-sstp-service.c:1192
+#: ../src/nm-sstp-service.c:1193 ../src/nm-sstp-service.c:1232
 msgid "Missing or invalid VPN password."
 msgstr "Не вказано пароль VPN або вказано некоректний пароль."
 
-#: ../src/nm-sstp-service.c:1203
+#: ../src/nm-sstp-service.c:1243
 msgid "Invalid private key file"
 msgstr "Некоректний файл закритого ключа"
 
-#: ../src/nm-sstp-service.c:1341
+#: ../src/nm-sstp-service.c:1381
 msgid "Invalid or missing SSTP gateway."
 msgstr "Некоректний шлюз SSTP або шлюз не вказано."
 
-#: ../src/nm-sstp-service.c:1402
+#: ../src/nm-sstp-service.c:1442
 msgid ""
 "Could not process the request because the VPN connection settings were "
 "invalid."
 msgstr ""
 "Не вдалося обробити запит, оскільки параметри з'єднання VPN є некоректними."
 
-#: ../src/nm-sstp-service.c:1439
+#: ../src/nm-sstp-service.c:1479
 msgid "Invalid connection type."
 msgstr "Некоректний тип з'єднання"
 
-#: ../src/nm-sstp-service.c:1634
+#: ../src/nm-sstp-service.c:1674
 msgid "Don't quit when VPN connection terminates"
 msgstr "Не виходити, якщо розірвано з'єднання VPN"
 
-#: ../src/nm-sstp-service.c:1635
+#: ../src/nm-sstp-service.c:1675
 msgid "Enable verbose debug logging (may expose passwords)"
 msgstr "Увімкнути докладний журнал діагностики (можливе виведення паролів)"
 
-#: ../src/nm-sstp-service.c:1636
+#: ../src/nm-sstp-service.c:1676
 msgid "D-Bus name to use for this instance"
 msgstr "Назва D-Bus для використання для цього екземпляра"
 
-#: ../src/nm-sstp-service.c:1657
+#: ../src/nm-sstp-service.c:1697
 msgid ""
 "nm-sstp-service provides integrated SSTP VPN capability (compatible with "
 "Microsoft and other implementations) to NetworkManager."
