@@ -11,7 +11,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/network-manager-sstp/"
 "issues\n"
 "POT-Creation-Date: 2026-12-07 20:18+0000\n"
-"PO-Revision-Date: 2026-12-11 17:31+0100\n"
+"PO-Revision-Date: 2026-12-11 17:39+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -342,19 +342,17 @@ msgstr ""
 "prilagoditev: require-mppe, require-mppe-128 ali require-mppe-40"
 
 #: properties/nm-sstp-dialog.ui:895
-#, fuzzy
 msgid "Allow st_ateful encryption"
-msgstr "Dovoli šifriranje na podlagi _stanja"
+msgstr "Dovoli šifriranje na osnovi _stanja"
 
 #: properties/nm-sstp-dialog.ui:899
-#, fuzzy
 msgid ""
 "Allow MPPE to use stateful mode. Stateless mode is still attempted first.\n"
 "config: mppe-stateful (when checked)"
 msgstr ""
-"Omogoči MPPE uporabo načina stanja. Najprej se še vedno poskuša uporabiti "
-"način brez stanja.\n"
-"Prilagoditev: mppe-stateful (če je potrjeno)"
+"Omogoči MPPE uporabo načina na osnovi stanja. Najprej se še vedno poskuša "
+"uporabiti način brez stanja.\n"
+"prilagoditev: mppe-stateful (če je potrjeno)"
 
 #: properties/nm-sstp-dialog.ui:928
 msgid "Allow _BSD data compression"
@@ -395,29 +393,26 @@ msgstr ""
 "prilagoditev: novj (če ni potrjeno)"
 
 #: properties/nm-sstp-dialog.ui:1008
-#, fuzzy
 msgid "<b>Echo</b>"
-msgstr "<b>Echo</b>"
+msgstr "<b>Odmev</b>"
 
 #: properties/nm-sstp-dialog.ui:1020
 msgid "Send PPP _echo packets"
 msgstr "Pošlji pakete PPP _echo"
 
 #: properties/nm-sstp-dialog.ui:1024
-#, fuzzy
 msgid ""
 "Send LCP echo-requests to find out whether peer is alive.\n"
 "config: lcp-echo-failure and lcp-echo-interval"
 msgstr ""
-"Pošlje echo-zahteve LCP, da ugotovi, ali je vrstnik dejaven.\n"
-"Prilagoditev: lcp-echo-failure in lcp-echo-interval"
+"Pošlje zahteve odmeva LCP, da ugotovi, ali je vrstnik dejaven.\n"
+"prilagoditev: lcp-echo-failure in lcp-echo-interval"
 
 #: properties/nm-sstp-dialog.ui:1055
 msgid "<b>Misc</b>"
 msgstr "<b>Razno</b>"
 
 #: properties/nm-sstp-dialog.ui:1072
-#, fuzzy
 msgid "Use custom _unit number:"
 msgstr "Uporabi število enote po _meri:"
 
@@ -545,9 +540,8 @@ msgid "Show Password"
 msgstr "Pokaži geslo"
 
 #: properties/nm-sstp-dialog.ui:1711
-#, fuzzy
 msgid "Proxy"
-msgstr "Posredovalni strežnik"
+msgstr "Posredni strežnik"
 
 #: properties/nm-sstp-dialog.ui:1735
 msgid "Advanced Properties"
