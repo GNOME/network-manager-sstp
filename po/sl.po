@@ -11,7 +11,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/network-manager-sstp/"
 "issues\n"
 "POT-Creation-Date: 2026-12-07 20:18+0000\n"
-"PO-Revision-Date: 2026-12-10 08:54+0100\n"
+"PO-Revision-Date: 2026-12-11 11:29+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -238,7 +238,7 @@ msgid ""
 "purposes.\n"
 "            config: domain <domain>"
 msgstr ""
-"Za namene overjanja dodajte ime domene <domena> k imenu krajevnega "
+"Za namene overitve pripni ime domene <domena> k imenu krajevnega "
 "gostitelja.\n"
 "            Prilagoditev: domain <domena>"
 
@@ -428,7 +428,7 @@ msgstr "<b>Razno</b>"
 #: properties/nm-sstp-dialog.ui:1072
 #, fuzzy
 msgid "Use custom _unit number:"
-msgstr "Uporabi število enote po _meri"
+msgstr "Uporabi število enote po _meri:"
 
 #: properties/nm-sstp-dialog.ui:1076 properties/nm-sstp-dialog.ui:1093
 #, fuzzy
@@ -436,7 +436,7 @@ msgid ""
 "Enable custom index for ppp<n> device name.\n"
 "config: unit <n>"
 msgstr ""
-"Omogoči uporabo prilagojenega indeksa za ime naprave ppp<n>.\n"
+"Omogoči uporabo indeksa po meri za ime naprave ppp<n>.\n"
 "Prilagoditev: unit <n>"
 
 #: properties/nm-sstp-dialog.ui:1119
@@ -474,7 +474,6 @@ msgstr ""
 "subjekta iz potrdila."
 
 #: properties/nm-sstp-dialog.ui:1239
-#, fuzzy
 msgid "<b>Certificate Validation</b>"
 msgstr "<b>Overitev potrdila</b>"
 
