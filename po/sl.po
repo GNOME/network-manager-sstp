@@ -11,7 +11,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/network-manager-sstp/"
 "issues\n"
 "POT-Creation-Date: 2026-12-07 20:18+0000\n"
-"PO-Revision-Date: 2026-12-11 11:29+0100\n"
+"PO-Revision-Date: 2026-12-11 17:31+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -179,13 +179,12 @@ msgid "<b>General</b>"
 msgstr "<b>Splošno</b>"
 
 #: properties/nm-sstp-dialog.ui:80
-#, fuzzy
 msgid ""
 "SSTP server IP or name.\n"
 "config: the first parameter of sstp"
 msgstr ""
 "IP ali ime strežnika SSTP.\n"
-"Prilagoditev: prvi parameter sstp"
+"prilagoditev: prvi parameter sstp"
 
 #: properties/nm-sstp-dialog.ui:93
 msgid "_Gateway:"
@@ -209,15 +208,14 @@ msgid "Username:"
 msgstr "Uporabniško ime:"
 
 #: properties/nm-sstp-dialog.ui:247
-#, fuzzy
 msgid ""
 "Set the name used for authenticating the local system to the peer to "
 "<name>.\n"
 "            config: user <name>"
 msgstr ""
-"Ime, ki se uporablja za overjanje krajevnega sistema pri partnerju, "
-"nastavite na <ime>.\n"
-"            Prilagoditev: user <ime>"
+"Ime, ki se uporablja za overjanje krajevnega sistema pri vrstniku, nastavite "
+"na <ime>.\n"
+"            prilagoditev: user <ime>"
 
 #: properties/nm-sstp-dialog.ui:272
 msgid "Password passed to SSTP when prompted for it."
@@ -232,15 +230,14 @@ msgid "NT Domain:"
 msgstr "Domena NT:"
 
 #: properties/nm-sstp-dialog.ui:310
-#, fuzzy
 msgid ""
 "Append the domain name <domain> to the local host name for authentication "
 "purposes.\n"
 "            config: domain <domain>"
 msgstr ""
-"Za namene overitve pripni ime domene <domena> k imenu krajevnega "
+"Za namene overitve pripnite ime domene <domena> k imenu krajevnega "
 "gostitelja.\n"
-"            Prilagoditev: domain <domena>"
+"            prilagoditev: domain <domena>"
 
 #: properties/nm-sstp-dialog.ui:365
 msgid "Type:"
@@ -263,7 +260,6 @@ msgid "<b>SSL Tunnel</b>"
 msgstr "<b>Tunel SSL</b>"
 
 #: properties/nm-sstp-dialog.ui:578 properties/nm-sstp-dialog.ui:1322
-#, fuzzy
 msgid "_Verify certificate type and extended key usage"
 msgstr "_Preveri vrsto potrdila in razširjeno rabo ključa"
 
@@ -307,13 +303,12 @@ msgid "Allow the following authentication methods:"
 msgstr "Dovoli naslednje načine overitve:"
 
 #: properties/nm-sstp-dialog.ui:761
-#, fuzzy
 msgid ""
 "Allow/disable authentication methods.\n"
 "config: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, refuse-eap"
 msgstr ""
 "Dovolite/onemogočite načine overitve.\n"
-"Prilagoditev: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, "
+"prilagoditev: refuse-pap, refuse-chap, refuse-mschap, refuse-mschap-v2, "
 "refuse-eap"
 
 #: properties/nm-sstp-dialog.ui:801
@@ -339,13 +334,12 @@ msgid "_Security:"
 msgstr "_Varnost:"
 
 #: properties/nm-sstp-dialog.ui:870
-#, fuzzy
 msgid ""
 "Require the use of MPPE, with 40/128-bit encryption or all.\n"
 "config: require-mppe, require-mppe-128 or require-mppe-40"
 msgstr ""
 "Zahteva uporabo MPPE s 40-bitnim ali 128-bitnim šifriranjem ali obema.\n"
-"Prilagoditev: require-mppe, require-mppe-128 ali require-mppe-40"
+"prilagoditev: require-mppe, require-mppe-128 ali require-mppe-40"
 
 #: properties/nm-sstp-dialog.ui:895
 #, fuzzy
@@ -367,41 +361,38 @@ msgid "Allow _BSD data compression"
 msgstr "Dovoli stiskanje podatkov _BSD"
 
 #: properties/nm-sstp-dialog.ui:932
-#, fuzzy
 msgid ""
 "Allow/disable BSD-Compress compression.\n"
 "config: nobsdcomp (when unchecked)"
 msgstr ""
 "Omogoči/onemogoči stiskanje BSD-Compress.\n"
-"Prilagoditev: nobsdcomp (če ni potrjeno)"
+"prilagoditev: nobsdcomp (če ni potrjeno)"
 
 #: properties/nm-sstp-dialog.ui:947
 msgid "Allow _Deflate data compression"
 msgstr "Dovoli stiskanje podatkov _deflate"
 
 #: properties/nm-sstp-dialog.ui:951
-#, fuzzy
 msgid ""
 "Allow/disable Deflate compression.\n"
 "config: nodeflate (when unchecked)"
 msgstr ""
 "Omogoči/onemogoči stiskanje Deflate.\n"
-"Prilagoditev: nodeflate (če ni potrjeno)"
+"prilagoditev: nodeflate (če ni potrjeno)"
 
 #: properties/nm-sstp-dialog.ui:966
 msgid "Use TCP _header compression"
 msgstr "Uporabi stiskanje _glave TCP"
 
 #: properties/nm-sstp-dialog.ui:970
-#, fuzzy
 msgid ""
 "Allow/disable Van Jacobson style TCP/IP header compression in both the "
 "transmit and the receive directions.\n"
 "config: novj (when unchecked)"
 msgstr ""
-"Omogoči/onemogoči stiskanje glav TCP/IPv slogu Van Jacobson tako v smeri "
+"Omogoči/onemogoči stiskanje glav TCP/IP v slogu Van Jacobson tako v smeri "
 "pošiljanja kot v smeri sprejemanja.\n"
-"Prilagoditev: novj (če ni potrjeno)"
+"prilagoditev: novj (če ni potrjeno)"
 
 #: properties/nm-sstp-dialog.ui:1008
 #, fuzzy
@@ -431,13 +422,12 @@ msgid "Use custom _unit number:"
 msgstr "Uporabi število enote po _meri:"
 
 #: properties/nm-sstp-dialog.ui:1076 properties/nm-sstp-dialog.ui:1093
-#, fuzzy
 msgid ""
 "Enable custom index for ppp<n> device name.\n"
 "config: unit <n>"
 msgstr ""
 "Omogoči uporabo indeksa po meri za ime naprave ppp<n>.\n"
-"Prilagoditev: unit <n>"
+"prilagoditev: unit <n>"
 
 #: properties/nm-sstp-dialog.ui:1119
 msgid "Set maximum transmission unit (MTU):"
